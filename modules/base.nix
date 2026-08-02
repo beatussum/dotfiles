@@ -1,0 +1,57 @@
+{
+  flake.nixosModules.base =
+    { pkgs, ... }:
+    {
+      boot = {
+        initrd.systemd.enable = true;
+        loader.systemd-boot.editor = false;
+        tmp.cleanOnBoot = true;
+
+        lanzaboote = {
+          enable = true;
+          autoGenerateKeys.enable = true;
+          autoEnrollKeys.enable = true;
+          pkiBundle = "/var/lib/sbctl";
+        };
+      };
+
+      environment = {
+        defaultPackages = with pkgs; [ vulnix ];
+        systemPackages = with pkgs; [ sops ];
+      };
+
+      hardware = {
+        bluetooth = {
+          enable = true;
+          settings.Policy.AutoEnable = false;
+        };
+
+        nitrokey.enable = true;
+      };
+
+      networking = {
+        networkmanager.enable = true;
+        wireless.enable = true;
+      };
+
+      nix.settings.experimental-features = [
+        "flakes"
+        "nix-command"
+        "pipe-operators"
+      ];
+
+      services = {
+        openssh.generateHostKeys = true;
+        power-profiles-daemon.enable = true;
+        udisks2.enable = true;
+        upower.enable = true;
+      };
+
+      users = {
+        mutableUsers = false;
+        users.root.hashedPassword = "!";
+      };
+
+      programs.git.enable = true;
+    };
+}

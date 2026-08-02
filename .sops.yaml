@@ -1,0 +1,18 @@
+keys:
+  - hosts:
+    - &asterix age1nnh35hcq5w0l0duecxpam7vhum7vpnx4w4k9cjajma5av7vkascqp634rf
+  - users:
+    - &matteo age15ex6ykvrzl74j38n36yvuvf66p3j8klz7273p9730cklmhzxxy4st2g3m2
+
+creation_rules:
+  - path_regex: .*/users/matteo/secrets.yaml
+    key_groups:
+      - age:
+        - *asterix # matteo is an asterix' user
+        - *matteo
+
+  - path_regex: modules/hosts/asterix/secrets.yaml
+    key_groups:
+    - age:
+      - *asterix
+      - *matteo # asterix' administrator
