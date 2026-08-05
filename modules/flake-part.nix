@@ -2,7 +2,6 @@
 {
   imports = with inputs; [
     disko.flakeModule
-    home-manager.flakeModules.default
     treefmt-nix.flakeModule
   ];
 

@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.matteo =
+  users.matteo.nixos =
     { config, pkgs, ... }:
     {
       sops.secrets."password_hash" = {

@@ -1,7 +1,10 @@
+{ inputs, ... }:
 {
   flake.nixosModules.base =
     { pkgs, ... }:
     {
+      imports = [ inputs.lanzaboote.nixosModules.default ];
+
       boot = {
         initrd.systemd.enable = true;
         loader.systemd-boot.editor = false;

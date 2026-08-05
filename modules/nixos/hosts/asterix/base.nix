@@ -1,25 +1,19 @@
 { inputs, self, ... }:
 {
-  configurations.nixos.asterix = {
+  configurations.toplevel.asterix = {
+    enableDisko = true;
     system = "x86_64-linux";
 
-    module =
+    toplevel =
       { config, pkgs, ... }:
       {
         imports = [
-          inputs.qylock.nixosModules.default
-          inputs.lanzaboote.nixosModules.default
           inputs.sops-nix.nixosModules.default
-
-          # disko
-          inputs.disko.nixosModules.default
-          self.diskoConfigurations.asterix
 
           self.nixosModules.base
           self.nixosModules.htop
           self.nixosModules.hyprland
           self.nixosModules.l10n
-          self.nixosModules.matteo
           self.nixosModules.sddm
         ];
 
@@ -40,5 +34,10 @@
         services.openssh.enable = true;
         system.stateVersion = "26.11";
       };
+
+    users.matteo = {
+      enable = true;
+      home.enable = true;
+    };
   };
 }

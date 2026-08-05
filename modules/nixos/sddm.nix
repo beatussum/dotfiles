@@ -1,7 +1,10 @@
+{ inputs, ... }:
 {
   flake.nixosModules.sddm =
     { pkgs, ... }:
     {
+      imports = [ inputs.qylock.nixosModules.default ];
+
       environment.systemPackages = [ pkgs.rose-pine-cursor ];
 
       programs.qylock = {
