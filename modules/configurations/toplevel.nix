@@ -136,7 +136,7 @@
             |> builtins.mapAttrs (
               user: value: {
                 pkgs = inputs.nixpkgs.legacyPackages."${system}";
-                modules = [ config.users."${user}".home ];
+                modules = [ config.users."${user}".home ] ++ builtins.attrValues self.homeModules;
               }
             );
         in
@@ -194,6 +194,7 @@
               ]
               ++ diskoModules
               ++ userModules
+              ++ builtins.attrValues self.nixosModules
               ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
             };
         in

@@ -1,4 +1,4 @@
-{ inputs, self, ... }:
+{ inputs, ... }:
 {
   configurations.toplevel.asterix = {
     enableDisko = true;
@@ -7,15 +7,14 @@
     toplevel =
       { config, pkgs, ... }:
       {
-        imports = [
-          inputs.sops-nix.nixosModules.default
+        imports = [ inputs.sops-nix.nixosModules.default ];
 
-          self.nixosModules.base
-          self.nixosModules.htop
-          self.nixosModules.hyprland
-          self.nixosModules.l10n
-          self.nixosModules.sddm
-        ];
+        modules = {
+          htop.enable = true;
+          hyprland.enable = true;
+          l10n.enable = true;
+          sddm.enable = true;
+        };
 
         sops = {
           defaultSopsFile = ./secrets.yaml;

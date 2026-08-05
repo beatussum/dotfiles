@@ -1,22 +1,30 @@
+{ dotfiles-lib, ... }:
 {
   flake.homeModules.helix =
-    { lib, pkgs, ... }:
-    {
-      programs.helix = {
-        defaultEditor = true;
-        enable = true;
-        settings.editor.soft-wrap.enable = true;
+    let
+      module =
+        { lib, pkgs, ... }:
+        {
+          programs.helix = {
+            defaultEditor = true;
+            enable = true;
+            settings.editor.soft-wrap.enable = true;
 
-        languages = {
-          language-server.rust-analyzer.config.check.command = lib.getExe pkgs.clippy;
+            languages = {
+              language-server.rust-analyzer.config.check.command = lib.getExe pkgs.clippy;
 
-          language = [
-            {
-              name = "nix";
-              auto-format = true;
-            }
-          ];
+              language = [
+                {
+                  name = "nix";
+                  auto-format = true;
+                }
+              ];
+            };
+          };
         };
-      };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "Helix";
     };
 }

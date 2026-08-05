@@ -1,11 +1,19 @@
+{ dotfiles-lib, ... }:
 {
   flake.homeModules.fonts =
-    { pkgs, ... }:
-    {
-      fonts.fontconfig.enable = true;
+    let
+      module =
+        { pkgs, ... }:
+        {
+          fonts.fontconfig.enable = true;
 
-      home.packages = with pkgs; [
-        nerd-fonts.fira-code
-      ];
+          home.packages = with pkgs; [
+            nerd-fonts.fira-code
+          ];
+        };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "fonts";
     };
 }

@@ -1,32 +1,40 @@
+{ dotfiles-lib, ... }:
 {
   flake.homeModules.rclone =
-    { config, pkgs, ... }:
-    {
-      programs.rclone = {
-        enable = true;
-
-        remotes."Filen" = {
-          config.type = "filen";
-
-          mounts."/" = {
+    let
+      module =
+        { config, pkgs, ... }:
+        {
+          programs.rclone = {
             enable = true;
-            mountPoint = "${config.home.homeDirectory}/Filen";
+
+            remotes."Filen" = {
+              config.type = "filen";
+
+              mounts."/" = {
+                enable = true;
+                mountPoint = "${config.home.homeDirectory}/Filen";
+              };
+
+              secrets = {
+                email = config.sops.secrets."services/filen/email".path;
+                password = config.sops.secrets."services/filen/password".path;
+                api_key = config.sops.secrets."services/filen/api_key".path;
+              };
+            };
+
+            requiresUnit = "sops-nix.service";
           };
 
-          secrets = {
-            email = config.sops.secrets."services/filen/email".path;
-            password = config.sops.secrets."services/filen/password".path;
-            api_key = config.sops.secrets."services/filen/api_key".path;
+          sops.secrets = {
+            "services/filen/email" = { };
+            "services/filen/password" = { };
+            "services/filen/api_key" = { };
           };
         };
-
-        requiresUnit = "sops-nix.service";
-      };
-
-      sops.secrets = {
-        "services/filen/email" = { };
-        "services/filen/password" = { };
-        "services/filen/api_key" = { };
-      };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "Rclone";
     };
 }

@@ -1,7 +1,10 @@
+{ inputs, ... }:
 {
   users.matteo.nixos =
     { config, pkgs, ... }:
     {
+      imports = [ inputs.sops-nix.nixosModules.default ];
+
       sops.secrets."password_hash" = {
         neededForUsers = true;
         sopsFile = ./secrets.yaml;

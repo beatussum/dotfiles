@@ -1,5 +1,13 @@
+{ dotfiles-lib, ... }:
 {
-  flake.homeModules.fastfetch = {
-    programs.fastfetch.enable = true;
-  };
+  flake.homeModules.fastfetch =
+    let
+      module = {
+        programs.fastfetch.enable = true;
+      };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "Fastfetch";
+    };
 }

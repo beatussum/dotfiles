@@ -1,15 +1,24 @@
+{ dotfiles-lib, inputs, ... }:
 {
   flake.homeModules.stylix =
-    { pkgs, ... }:
-    {
-      stylix = {
-        enable = true;
-        base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    let
+      module =
+        { pkgs, ... }:
+        {
+          stylix = {
+            enable = true;
+            base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
-        targets = {
-          gnome.enable = false;
-          kde.enable = false;
+            targets = {
+              gnome.enable = false;
+              kde.enable = false;
+            };
+          };
         };
-      };
+    in
+    dotfiles-lib.mkEnableModule {
+      imports = [ inputs.stylix.homeModules.stylix ];
+      inherit module;
+      name = "Stylix";
     };
 }

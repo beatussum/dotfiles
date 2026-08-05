@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   users.matteo.home =
     {
@@ -8,32 +8,27 @@
       ...
     }:
     {
-      imports = [
-        inputs.caelestia-shell.homeManagerModules.default
-        inputs.nur.modules.homeManager.default
-        inputs.sops-nix.homeManagerModules.default
+      imports = [ inputs.sops-nix.homeManagerModules.default ];
 
-        self.homeModules.caelestia
-        self.homeModules.eza
-        self.homeModules.fastfetch
-        self.homeModules.fonts
-        self.homeModules.git
-        self.homeModules.kitty
-        self.homeModules.l10n
-        self.homeModules.helix
-        self.homeModules.hyprland
-        self.homeModules.keepassxc
-        self.homeModules.librewolf
-        self.homeModules.nushell
-        self.homeModules.rclone
-        self.homeModules.starship
-        self.homeModules.xdg
-        self.homeModules.yazi
-
-        # stylix
-        inputs.stylix.homeModules.stylix
-        self.homeModules.stylix
-      ];
+      modules = {
+        caelestia.enable = true;
+        eza.enable = true;
+        fastfetch.enable = true;
+        fonts.enable = true;
+        git.enable = true;
+        kitty.enable = true;
+        l10n.enable = true;
+        helix.enable = true;
+        hyprland.enable = true;
+        keepassxc.enable = true;
+        libreWolf.enable = true;
+        nushell.enable = true;
+        rclone.enable = true;
+        starship.enable = true;
+        stylix.enable = true;
+        xdg.enable = true;
+        yazi.enable = true;
+      };
 
       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "discord" ];
 

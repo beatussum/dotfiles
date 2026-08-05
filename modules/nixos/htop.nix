@@ -1,10 +1,18 @@
+{ dotfiles-lib, ... }:
 {
-  flake.nixosModules.htop = {
-    programs.htop = {
-      enable = true;
+  flake.nixosModules.htop =
+    let
+      module = {
+        programs.htop = {
+          enable = true;
 
-      settings = {
+          settings = {
+          };
+        };
       };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "htop";
     };
-  };
 }

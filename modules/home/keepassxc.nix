@@ -1,8 +1,17 @@
+{ dotfiles-lib, ... }:
 {
-  flake.homeModules.keepassxc = {
-    programs.keepassxc = {
-      autostart = true;
-      enable = true;
+  flake.homeModules.keepassxc =
+    let
+      module = {
+        programs.keepassxc = {
+          autostart = true;
+          enable = true;
+        };
+      };
+    in
+    dotfiles-lib.mkEnableModule {
+      inherit module;
+      name = "KeePassXC";
+      option = "keepassxc";
     };
-  };
 }
