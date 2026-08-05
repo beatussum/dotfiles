@@ -21,7 +21,7 @@
         helix.enable = true;
         hyprland.enable = true;
         keepassxc.enable = true;
-        libreWolf.enable = true;
+        librewolf.enable = true;
         nushell.enable = true;
         rclone.enable = true;
         starship.enable = true;

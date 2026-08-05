@@ -5,7 +5,7 @@
       imports ? [ ],
       module,
       name,
-      option ? lib.toCamelCase name,
+      option ? lib.toLower name,
     }:
     let
       args =

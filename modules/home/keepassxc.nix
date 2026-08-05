@@ -12,6 +12,5 @@
     dotfiles-lib.mkEnableModule {
       inherit module;
       name = "KeePassXC";
-      option = "keepassxc";
     };
 }
