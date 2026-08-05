@@ -175,7 +175,9 @@
                     { home, ... }:
                     let
                       homeManagerModule = {
-                        home-manager.users."${user}" = config.users."${user}".home;
+                        home-manager.users."${user}" = {
+                          imports = config.configurations.home."${user}".modules;
+                        };
                       };
                     in
                     [ config.users."${user}".nixos ]
