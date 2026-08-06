@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  options = {
+  flake.options = {
     users = lib.mkOption {
       default = { };
       description = "User declarations";

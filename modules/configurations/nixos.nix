@@ -6,13 +6,13 @@
 }:
 {
   options = {
-    configurations.nixos = lib.mkOption {
+    flake.configurations.nixos = lib.mkOption {
       default = { };
       description = "NixOS configuration declarations";
 
       example = lib.literalExpression ''
         {
-          configurations.nixos.asterix = {
+          flake.configurations.nixos.asterix = {
             system = "x86_64-linux";
             modules = [ ];
           };
@@ -43,7 +43,7 @@
 
   config = {
     flake.nixosConfigurations =
-      config.configurations.nixos
+      config.flake.configurations.nixos
       |> builtins.mapAttrs (name: value: inputs.nixpkgs.lib.nixosSystem value);
   };
 }

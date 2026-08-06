@@ -1,6 +1,5 @@
 {
   config,
-  dotfiles-lib,
   inputs,
   lib,
   ...
@@ -12,13 +11,13 @@ in
   imports = [ home-manager.flakeModules.default ];
 
   options = {
-    configurations.home = lib.mkOption {
+    flake.configurations.home = lib.mkOption {
       default = { };
       description = "Home Manager configuration declarations";
 
       example = lib.literalExpression ''
         {
-          configurations.home.matteo = {
+          flake.configurations.home.matteo = {
             pkgs = inputs.nixpkgs.legacyPackages."x86_64-linux";
             modules = [ ];
           };
@@ -49,7 +48,7 @@ in
 
   config = {
     flake.homeConfigurations =
-      config.configurations.home
+      config.flake.configurations.home
       |> builtins.mapAttrs (name: value: home-manager.lib.homeManagerConfiguration value);
   };
 }
