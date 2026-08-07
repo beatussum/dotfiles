@@ -5,13 +5,13 @@ keys:
     - &matteo age15ex6ykvrzl74j38n36yvuvf66p3j8klz7273p9730cklmhzxxy4st2g3m2
 
 creation_rules:
-  - path_regex: modules/users/matteo/(home|nixos)/secrets.yaml
+  - path_regex: modules/instances/users/matteo/(home|nixos)/secrets.yaml
     key_groups:
       - age:
         - *asterix # matteo is an asterix' user
         - *matteo
 
-  - path_regex: modules/toplevel/hosts/asterix/secrets.yaml
+  - path_regex: modules/instances/toplevel/hosts/asterix/secrets.yaml
     key_groups:
     - age:
       - *asterix
