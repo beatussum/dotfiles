@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.configurations.toplevel.asterix = {
+  configurations.toplevel.asterix = {
     enableDisko = true;
     system = "x86_64-linux";
 

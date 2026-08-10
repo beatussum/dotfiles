@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.users.matteo.home =
+  users.matteo.home =
     {
       config,
       lib,

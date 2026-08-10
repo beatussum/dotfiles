@@ -7,13 +7,13 @@
 }:
 {
   options = {
-    flake.configurations.toplevel = lib.mkOption {
+    configurations.toplevel = lib.mkOption {
       default = { };
       description = "Toplevel declarations";
 
       example = lib.literalExpression ''
         {
-          flake.configurations.toplevel.asterix = {
+          configurations.toplevel.asterix = {
             system = "x86_64-linux";
             toplevel = { };
 
@@ -91,8 +91,8 @@
                           isValidUser =
                             { name, value }:
                             let
-                              exists = value.enable -> config.flake.users ? "${name}";
-                              isHomeCoherent = value.home.enable -> config.flake.users."${name}".home != null;
+                              exists = value.enable -> config.users ? "${name}";
+                              isHomeCoherent = value.home.enable -> config.users."${name}".home != null;
                             in
                             exists && isHomeCoherent;
                         in
@@ -125,7 +125,7 @@
   };
 
   config = {
-    flake.configurations = {
+    configurations = {
       home =
         let
           intoHomeConfigurations =
@@ -136,11 +136,11 @@
             |> builtins.mapAttrs (
               user: value: {
                 pkgs = inputs.nixpkgs.legacyPackages."${system}";
-                modules = [ config.flake.users."${user}".home ] ++ builtins.attrValues self.homeModules;
+                modules = [ config.users."${user}".home ] ++ builtins.attrValues self.homeModules;
               }
             );
         in
-        config.flake.configurations.toplevel |> lib.concatMapAttrs intoHomeConfigurations;
+        config.configurations.toplevel |> lib.concatMapAttrs intoHomeConfigurations;
 
       nixos =
         let
@@ -176,11 +176,11 @@
                     let
                       homeManagerModule = {
                         home-manager.users."${user}" = {
-                          imports = config.flake.configurations.home."${user}".modules;
+                          imports = config.configurations.home."${user}".modules;
                         };
                       };
                     in
-                    [ config.flake.users."${user}".nixos ]
+                    [ config.users."${user}".nixos ]
                     ++ lib.optional (home.enable && home.asNixosModule) homeManagerModule;
                 in
                 enabledUsers
@@ -200,7 +200,7 @@
               ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
             };
         in
-        config.flake.configurations.toplevel |> builtins.mapAttrs intoNixosConfiguration;
+        config.configurations.toplevel |> builtins.mapAttrs intoNixosConfiguration;
     };
   };
 }

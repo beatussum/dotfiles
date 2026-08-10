@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.users.matteo.nixos =
+  users.matteo.nixos =
     { config, pkgs, ... }:
     {
       imports = [ inputs.sops-nix.nixosModules.default ];
