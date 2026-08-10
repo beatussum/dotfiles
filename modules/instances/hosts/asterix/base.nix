@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  configurations.toplevel.asterix = {
+  hosts.asterix = {
     enableDisko = true;
     system = "x86_64-linux";
 

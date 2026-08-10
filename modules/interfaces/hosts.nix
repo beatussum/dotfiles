@@ -8,13 +8,13 @@
 }:
 {
   options = {
-    configurations.toplevel = lib.mkOption {
+    hosts = lib.mkOption {
       default = { };
       description = "Toplevel declarations";
 
       example = lib.literalExpression ''
         {
-          configurations.toplevel.asterix = {
+          hosts.asterix = {
             system = "x86_64-linux";
             toplevel = { };
 
@@ -180,7 +180,7 @@
               ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
             };
         in
-        config.configurations.toplevel |> builtins.mapAttrs intoNixosConfiguration;
+        config.hosts |> builtins.mapAttrs intoNixosConfiguration;
     };
 
     users =
@@ -195,7 +195,7 @@
           };
         };
       in
-      config.configurations.toplevel
+      config.hosts
       |> lib.concatMapAttrs (_: intoUsers)
       |> lib.filterAttrs (_: { enable, home, ... }: enable && home.enable)
       |> builtins.mapAttrs (_: markAsExported);
