@@ -1,5 +1,6 @@
 {
   config,
+  dotfiles-lib,
   inputs,
   lib,
   ...
@@ -23,11 +24,7 @@
         let
           submodule = lib.types.submodule {
             options = {
-              system = lib.mkOption {
-                description = "The underlying system of the NixOS configuration";
-                example = lib.literalExpression "\"x86_64-linux\"";
-                type = lib.types.str;
-              };
+              inherit (dotfiles-lib.options) system;
 
               modules = lib.mkOption {
                 description = "The input modules used by the NixOS configuration";

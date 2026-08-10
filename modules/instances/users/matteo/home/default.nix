@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  users.matteo.home =
+  users.matteo.home.toplevel =
     {
       config,
       lib,

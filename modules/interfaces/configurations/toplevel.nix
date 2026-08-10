@@ -1,5 +1,6 @@
 {
   config,
+  dotfiles-lib,
   inputs,
   lib,
   self,
@@ -34,12 +35,7 @@
           configurationType = lib.types.submodule {
             options = {
               enableDisko = lib.mkEnableOption "disko";
-
-              system = lib.mkOption {
-                description = "The underlying system of the NixOS configuration";
-                example = lib.literalExpression "\"x86_64-linux\"";
-                type = lib.types.str;
-              };
+              inherit (dotfiles-lib.options) system;
 
               toplevel = lib.mkOption {
                 description = "The top level NixOS module of the configuration";
@@ -126,22 +122,6 @@
 
   config = {
     configurations = {
-      home =
-        let
-          intoHomeConfigurations =
-            toplevel:
-            { system, users, ... }:
-            users
-            |> lib.filterAttrs (user: { enable, home, ... }: enable && home.enable)
-            |> builtins.mapAttrs (
-              user: value: {
-                pkgs = inputs.nixpkgs.legacyPackages."${system}";
-                modules = [ config.users."${user}".home ] ++ builtins.attrValues self.homeModules;
-              }
-            );
-        in
-        config.configurations.toplevel |> lib.concatMapAttrs intoHomeConfigurations;
-
       nixos =
         let
           intoNixosConfiguration =
@@ -202,5 +182,22 @@
         in
         config.configurations.toplevel |> builtins.mapAttrs intoNixosConfiguration;
     };
+
+    users =
+      let
+        intoUsers =
+          { system, users, ... }: users |> builtins.mapAttrs (_: value: value // { inherit system; });
+
+        markAsExported = { system, ... }: {
+          home.exported = lib.mkForce {
+            enable = true;
+            inherit system;
+          };
+        };
+      in
+      config.configurations.toplevel
+      |> lib.concatMapAttrs (_: intoUsers)
+      |> lib.filterAttrs (_: { enable, home, ... }: enable && home.enable)
+      |> builtins.mapAttrs (_: markAsExported);
   };
 }

@@ -43,4 +43,13 @@
         };
     in
     lib.setFunctionArgs ret args;
+
+  options = {
+    system = lib.mkOption {
+      default = null;
+      description = "The system the `pkgs` instance is using";
+      example = lib.literalExpression "\"x86_64-linux\"";
+      type = lib.types.nullOr (lib.types.enum lib.systems.doubles.all);
+    };
+  };
 }
