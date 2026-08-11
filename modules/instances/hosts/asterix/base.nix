@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  hosts.asterix = {
+  hosts.hosts.asterix = {
     system = "x86_64-linux";
 
     disko = {

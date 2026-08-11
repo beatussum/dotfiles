@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.nixosModules.base =
+  hosts.base =
     { pkgs, ... }:
     {
       imports = [ inputs.lanzaboote.nixosModules.default ];

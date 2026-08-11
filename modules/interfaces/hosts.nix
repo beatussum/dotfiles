@@ -14,7 +14,7 @@
 
       example = lib.literalExpression ''
         {
-          hosts.asterix = {
+          hosts.hosts.asterix = {
             system = "x86_64-linux";
             toplevel = { };
 
@@ -30,149 +30,183 @@
         }
       '';
 
-      type =
-        let
-          configurationType = lib.types.submodule {
-            options = {
-              inherit (dotfiles-lib.options) system;
+      type = lib.types.submodule {
+        options = {
+          base = lib.mkOption {
+            default = { };
+            description = "The base module for all host declarations.";
+            example = lib.literalExpression "{ }";
+            type = lib.types.deferredModule;
+          };
 
-              disko = lib.mkOption {
-                default = { };
-                description = "The status of the disko configuration the host one is using.";
+          hosts = lib.mkOption {
+            default = { };
+            description = "Host declarations.";
 
-                example = lib.literalExpression ''
-                  {
-                    disko = {
+            example = lib.literalExpression ''
+              {
+                hosts.asterix = {
+                  system = "x86_64-linux";
+                  toplevel = { };
+
+                  users.matteo = {
+                    enable = true;
+
+                    home = {
                       enable = true;
-
-                      exports.asterix = {
-                        enable = true;
-                        base = "base";
-                        settings.device = "/dev/nvme0n1";
-                      };
+                      asNixosModule = true;
                     };
-                  }
-                '';
+                  };
+                };
+              }
+            '';
 
-                type = lib.types.submodule {
+            type =
+              let
+                configurationType = lib.types.submodule {
                   options = {
-                    enable = lib.mkEnableOption "disko";
+                    inherit (dotfiles-lib.options) system;
 
-                    exports = lib.mkOption {
+                    disko = lib.mkOption {
                       default = { };
-                      description = "Exported disko configuration declarations.";
+                      description = "The status of the disko configuration the host one is using.";
 
                       example = lib.literalExpression ''
                         {
-                          exports.asterix = {
+                          disko = {
                             enable = true;
-                            base = "base";
-                            settings.device = "/dev/nvme0n1";
+
+                            exports.asterix = {
+                              enable = true;
+                              base = "base";
+                              settings.device = "/dev/nvme0n1";
+                            };
                           };
                         }
                       '';
 
-                      type =
-                        let
-                          diskoType = lib.types.submodule {
-                            options = {
-                              enable = lib.mkEnableOption "the disko configuration";
-                              inherit (dotfiles-lib.options) settings;
+                      type = lib.types.submodule {
+                        options = {
+                          enable = lib.mkEnableOption "disko";
 
-                              base = lib.mkOption {
-                                description = "The disko configuration the export is based on.";
-                                example = lib.literalExpression "\"base\"";
-                                type = lib.types.str;
-                              };
-                            };
-                          };
-                        in
-                        lib.types.attrsOf diskoType;
-                    };
-                  };
-                };
-              };
+                          exports = lib.mkOption {
+                            default = { };
+                            description = "Exported disko configuration declarations.";
 
-              toplevel = lib.mkOption {
-                description = "The top level NixOS module of the configuration.";
-                example = lib.literalExpression "{ }";
-                type = lib.types.deferredModule;
-              };
+                            example = lib.literalExpression ''
+                              {
+                                exports.asterix = {
+                                  enable = true;
+                                  base = "base";
+                                  settings.device = "/dev/nvme0n1";
+                                };
+                              }
+                            '';
 
-              users =
-                let
-                  type =
-                    let
-                      default =
-                        let
-                          userType = lib.types.submodule {
-                            options = {
-                              enable = lib.mkEnableOption "this user";
-
-                              home = lib.mkOption {
-                                description = "Home Manage options for this user.";
-
-                                example = lib.literalExpression ''
-                                  {
-                                    home = {
-                                      enable = true;
-                                      asNixosModule = true;
-                                    };
-                                  }
-                                '';
-
-                                type = lib.types.submodule {
+                            type =
+                              let
+                                diskoType = lib.types.submodule {
                                   options = {
-                                    enable = lib.mkEnableOption "the user's Home Manager module";
-                                    asNixosModule = lib.mkEnableOption "the user's Home Manager module as a NixOS module";
+                                    enable = lib.mkEnableOption "the disko configuration";
+                                    inherit (dotfiles-lib.options) settings;
+
+                                    base = lib.mkOption {
+                                      description = "The disko configuration the export is based on.";
+                                      example = lib.literalExpression "\"base\"";
+                                      type = lib.types.str;
+                                    };
                                   };
                                 };
-                              };
-                            };
+                              in
+                              lib.types.attrsOf diskoType;
                           };
-                        in
-                        lib.types.attrsOf userType;
-
-                      override = {
-                        name = "usersStatus";
-                        description = "The status of users of a given toplevel configuration.";
-                      };
-
-                      areValidUsers =
-                        let
-                          isValidUser =
-                            { name, value }:
-                            let
-                              exists = value.enable -> config.users ? "${name}";
-                              isHomeCoherent = value.home.enable -> config.users."${name}".home != null;
-                            in
-                            exists && isHomeCoherent;
-                        in
-                        users: users |> lib.attrsToList |> builtins.all isValidUser;
-                    in
-                    lib.types.addCheck (default // override) areValidUsers;
-                in
-                lib.mkOption {
-                  description = "Users used by the configuration.";
-                  inherit type;
-
-                  example = lib.literalExpression ''
-                    {
-                      users.matteo = {
-                        enable = true;
-
-                        home = {
-                          enable = true;
-                          asNixosModule = true;
                         };
                       };
-                    }
-                  '';
+                    };
+
+                    toplevel = lib.mkOption {
+                      description = "The top level NixOS module of the configuration.";
+                      example = lib.literalExpression "{ }";
+                      type = lib.types.deferredModule;
+                    };
+
+                    users =
+                      let
+                        type =
+                          let
+                            default =
+                              let
+                                userType = lib.types.submodule {
+                                  options = {
+                                    enable = lib.mkEnableOption "this user";
+
+                                    home = lib.mkOption {
+                                      description = "Home Manage options for this user.";
+
+                                      example = lib.literalExpression ''
+                                        {
+                                          home = {
+                                            enable = true;
+                                            asNixosModule = true;
+                                          };
+                                        }
+                                      '';
+
+                                      type = lib.types.submodule {
+                                        options = {
+                                          enable = lib.mkEnableOption "the user's Home Manager module";
+                                          asNixosModule = lib.mkEnableOption "the user's Home Manager module as a NixOS module";
+                                        };
+                                      };
+                                    };
+                                  };
+                                };
+                              in
+                              lib.types.attrsOf userType;
+
+                            override = {
+                              name = "usersStatus";
+                              description = "The status of users of a given toplevel configuration.";
+                            };
+
+                            areValidUsers =
+                              let
+                                isValidUser =
+                                  { name, value }:
+                                  let
+                                    exists = value.enable -> config.users ? "${name}";
+                                    isHomeCoherent = value.home.enable -> config.users."${name}".home != null;
+                                  in
+                                  exists && isHomeCoherent;
+                              in
+                              users: users |> lib.attrsToList |> builtins.all isValidUser;
+                          in
+                          lib.types.addCheck (default // override) areValidUsers;
+                      in
+                      lib.mkOption {
+                        description = "Users used by the configuration.";
+                        inherit type;
+
+                        example = lib.literalExpression ''
+                          {
+                            users.matteo = {
+                              enable = true;
+
+                              home = {
+                                enable = true;
+                                asNixosModule = true;
+                              };
+                            };
+                          }
+                        '';
+                      };
+                  };
                 };
-            };
+              in
+              lib.types.attrsOf configurationType;
           };
-        in
-        lib.types.attrsOf configurationType;
+        };
+      };
     };
   };
 
@@ -227,6 +261,7 @@
               inherit system;
 
               modules = [
+                config.hosts.base
                 toplevel
               ]
               ++ diskoModules
@@ -235,7 +270,7 @@
               ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
             };
         in
-        config.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
+        config.hosts.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
     };
 
     disko =
@@ -255,7 +290,7 @@
           in
           lib.nameValuePair base exports;
       in
-      config.hosts
+      config.hosts.hosts
       |> builtins.mapAttrs (_: { disko, ... }: disko)
       |> lib.filterAttrs (_: { enable, ... }: enable)
       |> lib.concatMapAttrs (_: { exports, ... }: exports)
@@ -273,7 +308,7 @@
           };
         };
       in
-      config.hosts
+      config.hosts.hosts
       |> lib.concatMapAttrs (_: intoUsers)
       |> lib.filterAttrs (_: { enable, home, ... }: enable && home.enable)
       |> builtins.mapAttrs (_: markAsExported);
