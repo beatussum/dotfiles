@@ -1,8 +1,8 @@
-args@{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   imports = with inputs; [ treefmt-nix.flakeModule ];
 
-  _module.args.dotfiles-lib = import ./_lib.nix args;
+  _module.args.dotfiles-lib = import ./_lib.nix { inherit lib; };
 
   perSystem = {
     treefmt.programs.nixfmt.enable = true;
