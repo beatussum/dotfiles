@@ -1,9 +1,6 @@
 args@{ inputs, ... }:
 {
-  imports = with inputs; [
-    disko.flakeModule
-    treefmt-nix.flakeModule
-  ];
+  imports = with inputs; [ treefmt-nix.flakeModule ];
 
   _module.args.dotfiles-lib = import ./_lib.nix args;
 

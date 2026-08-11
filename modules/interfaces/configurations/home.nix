@@ -54,11 +54,7 @@ in
     flake.homeConfigurations =
       let
         intoHomeConfiguration =
-          { modules, pkgs, ... }:
-          home-manager.lib.homeManagerConfiguration {
-            inherit modules;
-            inherit pkgs;
-          };
+          { modules, pkgs, ... }: home-manager.lib.homeManagerConfiguration { inherit modules pkgs; };
       in
       config.configurations.home |> builtins.mapAttrs (_: intoHomeConfiguration);
   };

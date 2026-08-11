@@ -45,6 +45,13 @@
     lib.setFunctionArgs ret args;
 
   options = {
+    settings = lib.mkOption {
+      default = { };
+      description = "The settings applied to the top level module";
+      example = lib.literalExpression "{ device = \"/dev/sda\" }";
+      type = lib.types.raw;
+    };
+
     system = lib.mkOption {
       default = null;
       description = "The system the `pkgs` instance is using";

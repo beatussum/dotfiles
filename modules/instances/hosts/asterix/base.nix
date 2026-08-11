@@ -1,8 +1,17 @@
 { inputs, ... }:
 {
   hosts.asterix = {
-    enableDisko = true;
     system = "x86_64-linux";
+
+    disko = {
+      enable = true;
+
+      exports.asterix = {
+        enable = true;
+        base = "base";
+        settings.device = "/dev/nvme0n1";
+      };
+    };
 
     toplevel =
       { config, pkgs, ... }:

@@ -34,8 +34,64 @@
         let
           configurationType = lib.types.submodule {
             options = {
-              enableDisko = lib.mkEnableOption "disko";
               inherit (dotfiles-lib.options) system;
+
+              disko = lib.mkOption {
+                default = { };
+                description = "The status of the disko configuration the host one is using";
+
+                example = lib.literalExpression ''
+                  {
+                    disko = {
+                      enable = true;
+
+                      exports.asterix = {
+                        enable = true;
+                        base = "base";
+                        settings.device = "/dev/nvme0n1";
+                      };
+                    };
+                  }
+                '';
+
+                type = lib.types.submodule {
+                  options = {
+                    enable = lib.mkEnableOption "disko";
+
+                    exports = lib.mkOption {
+                      default = { };
+                      description = "Exported disko configuration declarations";
+
+                      example = lib.literalExpression ''
+                        {
+                          exports.asterix = {
+                            enable = true;
+                            base = "base";
+                            settings.device = "/dev/nvme0n1";
+                          };
+                        }
+                      '';
+
+                      type =
+                        let
+                          diskoType = lib.types.submodule {
+                            options = {
+                              enable = lib.mkEnableOption "the disko configuration";
+                              inherit (dotfiles-lib.options) settings;
+
+                              base = lib.mkOption {
+                                description = "The disko configuration the export is based on";
+                                example = lib.literalExpression "\"base\"";
+                                type = lib.types.str;
+                              };
+                            };
+                          };
+                        in
+                        lib.types.attrsOf diskoType;
+                    };
+                  };
+                };
+              };
 
               toplevel = lib.mkOption {
                 description = "The top level NixOS module of the configuration";
@@ -127,7 +183,7 @@
           intoNixosConfiguration =
             name:
             {
-              enableDisko,
+              disko,
               system,
               toplevel,
               users,
@@ -135,13 +191,13 @@
             }:
             let
               diskoModules =
-                if enableDisko then
-                  [
-                    inputs.disko.nixosModules.default
-                    self.diskoConfigurations."${name}"
-                  ]
-                else
-                  [ ];
+                let
+                  diskoConfigurations =
+                    disko.exports
+                    |> builtins.mapAttrs (exported: _: config.configurations.disko."${exported}")
+                    |> builtins.attrValues;
+                in
+                lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
 
               enabledUsers = users |> lib.filterAttrs (user: { enable, ... }: enable);
 
@@ -182,6 +238,29 @@
         in
         config.hosts |> builtins.mapAttrs intoNixosConfiguration;
     };
+
+    disko =
+      let
+        intoExported =
+          exported:
+          {
+            enable,
+            base,
+            settings,
+            ...
+          }:
+          let
+            exports = {
+              exports."${exported}" = lib.mkForce { inherit enable settings; };
+            };
+          in
+          lib.nameValuePair base exports;
+      in
+      config.hosts
+      |> builtins.mapAttrs (_: { disko, ... }: disko)
+      |> lib.filterAttrs (_: { enable, ... }: enable)
+      |> lib.concatMapAttrs (_: { exports, ... }: exports)
+      |> lib.mapAttrs' intoExported;
 
     users =
       let
