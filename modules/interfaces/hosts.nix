@@ -234,28 +234,21 @@
 
               enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
 
-              hasHomeManagerUsers =
-                enabledUsers |> builtins.attrValues |> builtins.any ({ home, ... }: home.enable);
-
-              userModules =
+              homeManagerModules =
                 let
-                  intoNixosModules =
-                    user:
-                    { home, ... }:
-                    let
-                      homeManagerModule = {
-                        home-manager.users."${user}" = {
-                          imports = config.configurations.home."${user}".modules;
-                        };
-                      };
-                    in
-                    [ config.users."${user}".nixos ]
-                    ++ lib.optional (home.enable && home.asNixosModule) homeManagerModule;
+                  intoHomeManagerModule = user: {
+                    home-manager.users."${user}" = {
+                      imports = config.configurations.home."${user}".modules;
+                    };
+                  };
                 in
                 enabledUsers
-                |> builtins.mapAttrs intoNixosModules
-                |> builtins.attrValues
-                |> lib.flatten;
+                |> lib.filterAttrs (_: { home, ... }: home.enable)
+                |> builtins.attrNames
+                |> builtins.map intoHomeManagerModule;
+
+              nixosUserModules =
+                enabledUsers |> builtins.attrNames |> builtins.map (user: config.users."${user}".nixos);
             in
             {
               inherit system;
@@ -265,9 +258,10 @@
                 toplevel
               ]
               ++ diskoModules
-              ++ userModules
+              ++ homeManagerModules
+              ++ nixosUserModules
               ++ builtins.attrValues self.nixosModules
-              ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
+              ++ lib.optional (homeManagerModules != [ ]) inputs.home-manager.nixosModules.default;
             };
         in
         config.hosts.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
