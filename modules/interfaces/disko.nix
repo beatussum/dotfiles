@@ -12,7 +12,7 @@ in
   options = {
     disko = lib.mkOption {
       default = { };
-      description = "disco helper for managing configurations with settings";
+      description = "disco helper for managing configurable declarations.";
 
       example = lib.literalExpression ''
         {
@@ -33,7 +33,7 @@ in
             options = {
               exports = lib.mkOption {
                 default = { };
-                description = "disco configuration exported in `discoConfigurations`";
+                description = "disco configuration exported in `discoConfigurations`.";
 
                 example = lib.literalExpression ''
                   {
@@ -57,8 +57,8 @@ in
 
                           module = lib.mkOption {
                             default = (lib.toFunction toplevel) config.settings;
-                            defaultText = "The toplevel module with the given settings";
-                            description = "The exported module";
+                            defaultText = "The top level module with the given settings.";
+                            description = "The exported module.";
                             internal = true;
                             type = disko.lib.toplevel;
                           };
@@ -69,7 +69,7 @@ in
               };
 
               toplevel = lib.mkOption {
-                description = "The disko module declaration";
+                description = "The disko configurable disko module.";
                 example = lib.literalExpression "{ }";
                 type = lib.types.either (lib.types.functionTo disko.lib.toplevel) disko.lib.toplevel;
               };

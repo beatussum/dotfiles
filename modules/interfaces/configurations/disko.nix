@@ -10,7 +10,7 @@
   options = {
     configurations.disko = lib.mkOption {
       default = { };
-      description = "Declarations of disko configurations";
+      description = "disko configuration declarations.";
       type = lib.types.attrsOf lib.types.raw;
 
       apply =

@@ -9,7 +9,7 @@
   options = {
     users = lib.mkOption {
       default = { };
-      description = "User declarations";
+      description = "User declarations.";
 
       example = lib.literalExpression ''
         {
@@ -25,14 +25,14 @@
           submodule = lib.types.submodule {
             options = {
               home = lib.mkOption {
-                description = "The top level Home Manager module";
+                description = "The top level Home Manager module.";
                 example = lib.literalExpression "{ }";
 
                 type = lib.types.submodule {
                   options = {
                     exported = lib.mkOption {
                       default = { };
-                      description = "The exporting status of the top level Home Manager module";
+                      description = "The exporting status of the top level Home Manager module.";
 
                       example = lib.literalExpression ''
                         {
@@ -52,7 +52,7 @@
                     };
 
                     toplevel = lib.mkOption {
-                      description = "The top level Home Manager module";
+                      description = "The top level Home Manager module.";
                       example = lib.literalExpression "{ }";
                       type = lib.types.deferredModule;
                     };
@@ -61,7 +61,7 @@
               };
 
               nixos = lib.mkOption {
-                description = "The NixOS module defining the user";
+                description = "The NixOS module defining the user.";
                 example = lib.literalExpression "{ }";
                 type = lib.types.deferredModule;
               };

@@ -14,7 +14,7 @@ in
   options = {
     configurations.home = lib.mkOption {
       default = { };
-      description = "Home Manager configuration declarations";
+      description = "Home Manager configuration declarations.";
 
       example = lib.literalExpression ''
         {
@@ -32,14 +32,14 @@ in
               inherit (dotfiles-lib.options) system;
 
               modules = lib.mkOption {
-                description = "The input modules used by the Home Manager configuration";
+                description = "The input modules used by the Home Manager configuration.";
                 example = lib.literalExpression "[ ]";
                 type = lib.types.listOf lib.types.deferredModule;
               };
 
               pkgs = lib.mkOption {
                 default = if config.system != null then inputs.nixpkgs.legacyPackages."${config.system}" else null;
-                description = "The `pkgs` instance used by Home Manager";
+                description = "The `pkgs` instance used by Home Manager.";
                 example = lib.literalExpression "inputs.nixpkgs.legacyPackages.\"x86_64-linux\"";
                 type = lib.types.pkgs;
               };

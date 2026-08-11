@@ -9,7 +9,7 @@
   options = {
     configurations.nixos = lib.mkOption {
       default = { };
-      description = "NixOS configuration declarations";
+      description = "NixOS configuration declarations.";
 
       example = lib.literalExpression ''
         {
@@ -27,7 +27,7 @@
               inherit (dotfiles-lib.options) system;
 
               modules = lib.mkOption {
-                description = "The input modules used by the NixOS configuration";
+                description = "The input modules used by the NixOS configuration.";
                 example = lib.literalExpression "[ ]";
                 type = lib.types.listOf lib.types.deferredModule;
               };
@@ -40,7 +40,6 @@
 
   config = {
     flake.nixosConfigurations =
-      config.configurations.nixos
-      |> builtins.mapAttrs (name: value: inputs.nixpkgs.lib.nixosSystem value);
+      config.configurations.nixos |> builtins.mapAttrs (_: value: inputs.nixpkgs.lib.nixosSystem value);
   };
 }

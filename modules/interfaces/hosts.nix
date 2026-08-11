@@ -10,7 +10,7 @@
   options = {
     hosts = lib.mkOption {
       default = { };
-      description = "Toplevel declarations";
+      description = "Host declarations.";
 
       example = lib.literalExpression ''
         {
@@ -38,7 +38,7 @@
 
               disko = lib.mkOption {
                 default = { };
-                description = "The status of the disko configuration the host one is using";
+                description = "The status of the disko configuration the host one is using.";
 
                 example = lib.literalExpression ''
                   {
@@ -60,7 +60,7 @@
 
                     exports = lib.mkOption {
                       default = { };
-                      description = "Exported disko configuration declarations";
+                      description = "Exported disko configuration declarations.";
 
                       example = lib.literalExpression ''
                         {
@@ -80,7 +80,7 @@
                               inherit (dotfiles-lib.options) settings;
 
                               base = lib.mkOption {
-                                description = "The disko configuration the export is based on";
+                                description = "The disko configuration the export is based on.";
                                 example = lib.literalExpression "\"base\"";
                                 type = lib.types.str;
                               };
@@ -94,7 +94,7 @@
               };
 
               toplevel = lib.mkOption {
-                description = "The top level NixOS module of the configuration";
+                description = "The top level NixOS module of the configuration.";
                 example = lib.literalExpression "{ }";
                 type = lib.types.deferredModule;
               };
@@ -110,7 +110,7 @@
                               enable = lib.mkEnableOption "this user";
 
                               home = lib.mkOption {
-                                description = "Home Manage options for this user";
+                                description = "Home Manage options for this user.";
 
                                 example = lib.literalExpression ''
                                   {
@@ -135,7 +135,7 @@
 
                       override = {
                         name = "usersStatus";
-                        description = "The status of users of a given toplevel configuration";
+                        description = "The status of users of a given toplevel configuration.";
                       };
 
                       areValidUsers =
@@ -153,7 +153,7 @@
                     lib.types.addCheck (default // override) areValidUsers;
                 in
                 lib.mkOption {
-                  description = "Users used by the configuration";
+                  description = "Users used by the configuration.";
                   inherit type;
 
                   example = lib.literalExpression ''
@@ -181,7 +181,6 @@
       nixos =
         let
           intoNixosConfiguration =
-            name:
             {
               disko,
               system,
@@ -199,7 +198,7 @@
                 in
                 lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
 
-              enabledUsers = users |> lib.filterAttrs (user: { enable, ... }: enable);
+              enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
 
               hasHomeManagerUsers =
                 enabledUsers |> builtins.attrValues |> builtins.any ({ home, ... }: home.enable);
@@ -236,7 +235,7 @@
               ++ lib.optional hasHomeManagerUsers inputs.home-manager.nixosModules.default;
             };
         in
-        config.hosts |> builtins.mapAttrs intoNixosConfiguration;
+        config.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
     };
 
     disko =
