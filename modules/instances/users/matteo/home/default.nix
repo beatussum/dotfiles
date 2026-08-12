@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   users.matteo.home.toplevel =
     {
@@ -8,8 +7,6 @@
       ...
     }:
     {
-      imports = [ inputs.sops-nix.homeManagerModules.default ];
-
       modules = {
         caelestia.enable = true;
         eza.enable = true;
@@ -28,6 +25,11 @@
         stylix.enable = true;
         xdg.enable = true;
         yazi.enable = true;
+
+        sops = {
+          enable = true;
+          defaultSopsFile = ./secrets.yaml;
+        };
       };
 
       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "discord" ];
@@ -44,15 +46,6 @@
         awww.enable = true;
         protonmail-bridge.enable = true;
         ssh-agent.enable = true;
-      };
-
-      sops = {
-        age = {
-          generateKey = true;
-          keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
-        };
-
-        defaultSopsFile = ./secrets.yaml;
       };
 
       home = {
