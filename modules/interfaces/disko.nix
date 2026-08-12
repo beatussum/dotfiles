@@ -56,12 +56,15 @@ in
                           inherit (dotfiles-lib.options) settings;
 
                           module = lib.mkOption {
-                            default = (lib.toFunction toplevel) config.settings;
                             defaultText = "The top level module with the given settings.";
                             description = "The exported module.";
                             internal = true;
                             type = disko.lib.toplevel;
                           };
+                        };
+
+                        config = {
+                          module = lib.mkDefault ((lib.toFunction toplevel) config.settings);
                         };
                       };
                   in
