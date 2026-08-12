@@ -1,21 +1,17 @@
-{ inputs, ... }:
 {
-  users.matteo.nixos =
-    { config, pkgs, ... }:
-    {
-      imports = [ inputs.sops-nix.nixosModules.default ];
+  users.matteo.nixos = {
+    password = {
+      enable = true;
+      sopsFile = ./secrets.yaml;
+    };
 
-      sops.secrets."password_hash" = {
-        neededForUsers = true;
-        sopsFile = ./secrets.yaml;
-      };
-
-      users.users.matteo = {
+    toplevel =
+      { pkgs, ... }:
+      {
         description = "Mattéo Rossillol‑‑Laruelle";
         extraGroups = [ "wheel" ];
         isNormalUser = true;
-        hashedPasswordFile = config.sops.secrets."password_hash".path;
         shell = pkgs.bash;
       };
-    };
+  };
 }

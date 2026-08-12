@@ -248,7 +248,7 @@
                 |> builtins.map intoHomeManagerModule;
 
               nixosUserModules =
-                enabledUsers |> builtins.attrNames |> builtins.map (user: config.users."${user}".nixos);
+                enabledUsers |> builtins.attrNames |> builtins.map (user: config.users."${user}".nixos.nixosModule);
             in
             {
               inherit system;
