@@ -2,16 +2,13 @@
 {
   flake.nixosModules.l10n =
     let
-      module = {
+      module = { lib, settings, ... }: {
         console.keyMap = "fr";
         i18n.defaultLocale = "fr_FR.UTF-8";
         time.timeZone = "Europe/Paris";
 
-        services.xserver.xkb = {
-          layout = "fr,fr";
-          model = "pc104";
-          options = "grp:shift_caps_toggle,nbsp:level3";
-          variant = "azerty,bepo";
+        services.xserver.xkb = settings.keyboard // {
+          options = lib.join "," settings.keyboard.options;
         };
       };
     in

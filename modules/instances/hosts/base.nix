@@ -1,60 +1,76 @@
 { inputs, ... }:
 {
-  hosts.base =
-    { pkgs, ... }:
-    {
-      imports = [ inputs.lanzaboote.nixosModules.default ];
+  hosts.base = {
+    base =
+      { pkgs, ... }:
+      {
+        imports = [ inputs.lanzaboote.nixosModules.default ];
 
-      boot = {
-        initrd.systemd.enable = true;
-        loader.systemd-boot.editor = false;
-        tmp.cleanOnBoot = true;
+        boot = {
+          initrd.systemd.enable = true;
+          loader.systemd-boot.editor = false;
+          tmp.cleanOnBoot = true;
 
-        lanzaboote = {
-          enable = true;
-          autoGenerateKeys.enable = true;
-          autoEnrollKeys.enable = true;
-          pkiBundle = "/var/lib/sbctl";
-        };
-      };
-
-      environment = {
-        defaultPackages = with pkgs; [ vulnix ];
-        systemPackages = with pkgs; [ sops ];
-      };
-
-      hardware = {
-        bluetooth = {
-          enable = true;
-          settings.Policy.AutoEnable = false;
+          lanzaboote = {
+            enable = true;
+            autoGenerateKeys.enable = true;
+            autoEnrollKeys.enable = true;
+            pkiBundle = "/var/lib/sbctl";
+          };
         };
 
-        nitrokey.enable = true;
+        environment = {
+          defaultPackages = with pkgs; [ vulnix ];
+          systemPackages = with pkgs; [ sops ];
+        };
+
+        hardware = {
+          bluetooth = {
+            enable = true;
+            settings.Policy.AutoEnable = false;
+          };
+
+          nitrokey.enable = true;
+        };
+
+        networking = {
+          networkmanager.enable = true;
+          wireless.enable = true;
+        };
+
+        nix.settings.experimental-features = [
+          "flakes"
+          "nix-command"
+          "pipe-operators"
+        ];
+
+        services = {
+          openssh.generateHostKeys = true;
+          power-profiles-daemon.enable = true;
+          udisks2.enable = true;
+          upower.enable = true;
+        };
+
+        users = {
+          mutableUsers = false;
+          users.root.hashedPassword = "!";
+        };
+
+        programs.git.enable = true;
       };
 
-      networking = {
-        networkmanager.enable = true;
-        wireless.enable = true;
+    settings = {
+      keyboard = {
+        layout = "fr,fr";
+        model = "pc104";
+
+        options = [
+          "grp:shift_caps_toggle"
+          "nbsp:level3"
+        ];
+
+        variant = "azerty,bepo";
       };
-
-      nix.settings.experimental-features = [
-        "flakes"
-        "nix-command"
-        "pipe-operators"
-      ];
-
-      services = {
-        openssh.generateHostKeys = true;
-        power-profiles-daemon.enable = true;
-        udisks2.enable = true;
-        upower.enable = true;
-      };
-
-      users = {
-        mutableUsers = false;
-        users.root.hashedPassword = "!";
-      };
-
-      programs.git.enable = true;
     };
+  };
 }

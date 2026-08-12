@@ -47,8 +47,8 @@
   options = {
     settings = lib.mkOption {
       default = { };
-      description = "The settings applied to the top level module";
-      example = lib.literalExpression "{ device = \"/dev/sda\" }";
+      description = "Common settings shared between Home Manager and NixOS configurations.";
+      example = lib.literalExpression "{ foo = \"bar\"; }";
       type = lib.types.raw;
     };
 
@@ -57,6 +57,13 @@
       description = "The system the `pkgs` instance is using";
       example = lib.literalExpression "\"x86_64-linux\"";
       type = lib.types.nullOr (lib.types.enum lib.systems.doubles.all);
+    };
+
+    disko.settings = lib.mkOption {
+      default = { };
+      description = "The settings applied to the top level module";
+      example = lib.literalExpression "{ device = \"/dev/sda\" }";
+      type = lib.types.raw;
     };
   };
 }

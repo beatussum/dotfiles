@@ -36,7 +36,19 @@
             default = { };
             description = "The base module for all host declarations.";
             example = lib.literalExpression "{ }";
-            type = lib.types.deferredModule;
+
+            type = lib.types.submodule {
+              options = {
+                inherit (dotfiles-lib.options) settings;
+
+                base = lib.mkOption {
+                  default = { };
+                  description = "The base module for all host declarations.";
+                  example = lib.literalExpression "{ }";
+                  type = lib.types.deferredModule;
+                };
+              };
+            };
           };
 
           hosts = lib.mkOption {
@@ -108,7 +120,7 @@
                                 diskoType = lib.types.submodule {
                                   options = {
                                     enable = lib.mkEnableOption "the disko configuration";
-                                    inherit (dotfiles-lib.options) settings;
+                                    inherit (dotfiles-lib.options.disko) settings;
 
                                     base = lib.mkOption {
                                       description = "The disko configuration the export is based on.";
@@ -122,6 +134,10 @@
                           };
                         };
                       };
+                    };
+
+                    settings = dotfiles-lib.options.settings // {
+                      apply = s: config.hosts.base.settings // s;
                     };
 
                     toplevel = lib.mkOption {
@@ -217,6 +233,7 @@
           intoNixosConfiguration =
             {
               disko,
+              settings,
               system,
               toplevel,
               users,
@@ -254,7 +271,8 @@
               inherit system;
 
               modules = [
-                config.hosts.base
+                { _module.args = { inherit settings; }; }
+                config.hosts.base.base
                 toplevel
               ]
               ++ diskoModules
@@ -293,12 +311,18 @@
     users =
       let
         intoUsers =
-          { system, users, ... }: users |> builtins.mapAttrs (_: value: value // { inherit system; });
+          {
+            settings,
+            system,
+            users,
+            ...
+          }:
+          users |> builtins.mapAttrs (_: value: value // { inherit settings system; });
 
-        markAsExported = { system, ... }: {
+        markAsExported = { settings, system, ... }: {
           home.exported = lib.mkForce {
             enable = true;
-            inherit system;
+            inherit settings system;
           };
         };
       in

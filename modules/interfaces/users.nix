@@ -47,7 +47,7 @@
                       type = lib.types.submodule {
                         options = {
                           enable = lib.mkEnableOption "exporting";
-                          inherit (dotfiles-lib.options) system;
+                          inherit (dotfiles-lib.options) settings system;
                         };
                       };
                     };
@@ -158,10 +158,20 @@
   config = {
     configurations.home =
       let
-        intoHomeConfiguration = { exported, toplevel, ... }: {
-          inherit (exported) system;
-          modules = [ toplevel ] ++ builtins.attrValues self.homeModules;
-        };
+        intoHomeConfiguration =
+          {
+            exported,
+            toplevel,
+            ...
+          }:
+          {
+            inherit (exported) system;
+            modules = [
+              { _module.args = { inherit (exported) settings; }; }
+              toplevel
+            ]
+            ++ builtins.attrValues self.homeModules;
+          };
       in
       config.users
       |> builtins.mapAttrs (_: { home, ... }: home)

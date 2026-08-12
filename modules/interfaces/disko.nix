@@ -53,7 +53,7 @@ in
                       { config, lib, ... }: {
                         options = {
                           enable = lib.mkEnableOption "exporting";
-                          inherit (dotfiles-lib.options) settings;
+                          inherit (dotfiles-lib.options.disko) settings;
 
                           module = lib.mkOption {
                             defaultText = "The top level module with the given settings.";
