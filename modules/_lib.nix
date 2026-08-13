@@ -19,7 +19,7 @@
           options = {
             modules."${option}" = lib.mkOption {
               default = { };
-              description = "Manage the ${name} module";
+              description = "Manage the ${name} module.";
               example = lib.literalExpression "modules.\"${option}\".enable = true;";
 
               type = lib.types.submodule {
@@ -45,14 +45,14 @@
 
     system = lib.mkOption {
       default = null;
-      description = "The system the `pkgs` instance is using";
+      description = "The system the `pkgs` instance is using.";
       example = lib.literalExpression "\"x86_64-linux\"";
       type = with lib.types; nullOr (enum lib.systems.doubles.all);
     };
 
     disko.settings = lib.mkOption {
       default = { };
-      description = "The settings applied to the top level module";
+      description = "The settings applied to the top level module.";
       example = lib.literalExpression "{ device = \"/dev/sda\" }";
       type = lib.types.raw;
     };
