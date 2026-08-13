@@ -34,7 +34,7 @@ in
               modules = lib.mkOption {
                 description = "The input modules used by the Home Manager configuration.";
                 example = lib.literalExpression "[ ]";
-                type = lib.types.listOf lib.types.deferredModule;
+                type = with lib.types; listOf deferredModule;
               };
 
               pkgs = lib.mkOption {
@@ -46,7 +46,8 @@ in
             };
           };
         in
-        lib.types.attrsOf (lib.types.submodule configurationSubmodule);
+        with lib.types;
+        attrsOf (submodule configurationSubmodule);
     };
   };
 

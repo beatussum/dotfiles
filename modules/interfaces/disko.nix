@@ -68,18 +68,20 @@ in
                         };
                       };
                   in
-                  lib.types.attrsOf (lib.types.submodule exportSubmodule);
+                  with lib.types;
+                  attrsOf (submodule exportSubmodule);
               };
 
               toplevel = lib.mkOption {
                 description = "The disko configurable disko module.";
                 example = lib.literalExpression "{ }";
-                type = lib.types.either (lib.types.functionTo disko.lib.toplevel) disko.lib.toplevel;
+                type = with lib.types; either (functionTo disko.lib.toplevel) disko.lib.toplevel;
               };
             };
           };
         in
-        lib.types.attrsOf (lib.types.submodule configurationSubmodule);
+        with lib.types;
+        attrsOf (submodule configurationSubmodule);
     };
   };
 

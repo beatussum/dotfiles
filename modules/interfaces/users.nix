@@ -151,7 +151,8 @@
             };
           };
         in
-        lib.types.attrsOf (lib.types.submodule userSubmodule);
+        with lib.types;
+        attrsOf (submodule userSubmodule);
     };
   };
 

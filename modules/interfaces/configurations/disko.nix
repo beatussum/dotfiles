@@ -11,7 +11,7 @@
     configurations.disko = lib.mkOption {
       default = { };
       description = "disko configuration declarations.";
-      type = lib.types.attrsOf lib.types.raw;
+      type = with lib.types; attrsOf raw;
 
       apply =
         configurations: configurations |> builtins.mapAttrs (_: devices: { disko = { inherit devices; }; });

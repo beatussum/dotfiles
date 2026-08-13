@@ -29,7 +29,7 @@
               modules = lib.mkOption {
                 description = "The input modules used by the NixOS configuration.";
                 example = lib.literalExpression "[ ]";
-                type = lib.types.listOf lib.types.deferredModule;
+                type = with lib.types; listOf deferredModule;
               };
             };
           };
