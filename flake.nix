@@ -2,9 +2,9 @@
   description = "The @beatussum's NixOS dotfiles";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
