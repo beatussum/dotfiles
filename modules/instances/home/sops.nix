@@ -20,6 +20,12 @@
                 example = lib.literalExpression "./secrets.yaml";
                 type = lib.types.pathInStore;
               };
+
+              secrets = lib.mkOption {
+                default = [ ];
+                description = "Secrets to decrypt.";
+                type = with lib.types; listOf str;
+              };
             };
           };
         };
@@ -33,6 +39,15 @@
           };
 
           inherit (config.modules.sops) defaultSopsFile;
+
+          secrets =
+            let
+              intoNameValue = name: {
+                inherit name;
+                value = { };
+              };
+            in
+            config.modules.sops.secrets |> builtins.map intoNameValue |> builtins.listToAttrs;
         };
       };
     };

@@ -20,15 +20,30 @@
         keepassxc.enable = true;
         librewolf.enable = true;
         nushell.enable = true;
-        rclone.enable = true;
         starship.enable = true;
         stylix.enable = true;
         xdg.enable = true;
         yazi.enable = true;
 
+        rclone = {
+          enable = true;
+
+          secrets = {
+            api_key = config.sops.secrets."services/filen/api_key".path;
+            email = config.sops.secrets."services/filen/email".path;
+            password = config.sops.secrets."services/filen/password".path;
+          };
+        };
+
         sops = {
           enable = true;
           defaultSopsFile = ./secrets.yaml;
+
+          secrets = [
+            "services/filen/api_key"
+            "services/filen/email"
+            "services/filen/password"
+          ];
         };
       };
 
