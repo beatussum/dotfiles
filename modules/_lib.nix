@@ -8,13 +8,8 @@
       option ? lib.toLower name,
     }:
     let
-      args =
-        let
-          moduleArgs = if isFunction then builtins.functionArgs module else { };
-        in
-        moduleArgs // (builtins.functionArgs ret);
-
-      isFunction = builtins.isFunction module;
+      args = (builtins.functionArgs m) // (builtins.functionArgs ret);
+      m = lib.toFunction module;
 
       ret =
         args@{ config, lib, ... }:
@@ -35,11 +30,7 @@
             };
           };
 
-          config =
-            let
-              asRaw = if isFunction then module args else module;
-            in
-            lib.mkIf config.modules."${option}".enable asRaw;
+          config = lib.mkIf config.modules."${option}".enable (m args);
         };
     in
     lib.setFunctionArgs ret args;
