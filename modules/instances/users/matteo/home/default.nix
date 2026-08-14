@@ -25,6 +25,15 @@
         xdg.enable = true;
         yazi.enable = true;
 
+        anki = {
+          enable = true;
+
+          secrets = {
+            usernameFile = config.modules.sops.secrets."services/anki/username".path;
+            keyFile = config.modules.sops.secrets."services/anki/key".path;
+          };
+        };
+
         rclone = {
           enable = true;
 
@@ -40,6 +49,9 @@
           defaultSopsFile = ./secrets.yaml;
 
           secrets = {
+            "services/anki/username" = { };
+            "services/anki/key" = { };
+
             "services/filen/api_key" = { };
             "services/filen/email" = { };
             "services/filen/password" = { };
