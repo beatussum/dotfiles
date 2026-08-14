@@ -59,7 +59,12 @@
         };
       };
 
-      nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "discord" ];
+      nixpkgs.config.allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "discord"
+          "discord-unwrapped"
+        ];
 
       programs = {
         bat.enable = true;

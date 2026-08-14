@@ -71,11 +71,15 @@
                 workspaces.perMonitorWorkspaces = false;
                 activeWindow.compact = true;
 
-                status = {
-                  showAudio = true;
-                  showMicrophone = true;
-                  showKbLayout = true;
-                };
+                statusIcons = toggle [
+                  "lockStatus"
+                  "audio"
+                  "microphone"
+                  "kbLayout"
+                  "network"
+                  "bluetooth"
+                  "battery"
+                ];
 
                 entries = toggle [
                   "workspaces"
