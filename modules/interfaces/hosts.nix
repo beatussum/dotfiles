@@ -136,6 +136,13 @@
                       };
                     };
 
+                    installer = lib.mkOption {
+                      default = true;
+                      description = "Generate a NixOS installer allowing to install this configuration.";
+                      example = lib.literalExpression "false";
+                      type = lib.types.bool;
+                    };
+
                     settings = dotfiles-lib.options.settings // {
                       apply = s: config.hosts.base.settings // s;
                     };
@@ -226,109 +233,219 @@
     };
   };
 
-  config = {
-    configurations = {
-      nixos =
+  config =
+    let
+      hostsWithInstaller = config.hosts.hosts |> lib.filterAttrs (_: { installer, ... }: installer);
+      installerName = host: "${host}-installer";
+    in
+    {
+      configurations = {
+        nixos =
+          let
+            hosts =
+              let
+                intoNixosConfiguration =
+                  {
+                    disko,
+                    settings,
+                    system,
+                    toplevel,
+                    users,
+                    ...
+                  }:
+                  let
+                    diskoModules =
+                      let
+                        diskoConfigurations =
+                          disko.exports
+                          |> builtins.mapAttrs (exported: _: config.configurations.disko."${exported}")
+                          |> builtins.attrValues;
+                      in
+                      lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
+
+                    enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
+
+                    homeManagerModules =
+                      let
+                        intoHomeManagerModule = user: {
+                          home-manager.users."${user}" = {
+                            imports = config.configurations.home."${user}".modules;
+                          };
+                        };
+                      in
+                      enabledUsers
+                      |> lib.filterAttrs (_: { home, ... }: home.enable)
+                      |> builtins.attrNames
+                      |> builtins.map intoHomeManagerModule;
+
+                    nixosUserModules =
+                      enabledUsers |> builtins.attrNames |> builtins.map (user: config.users."${user}".nixos.nixosModule);
+                  in
+                  {
+                    inherit system;
+
+                    modules = [
+                      { _module.args = { inherit settings; }; }
+                      config.hosts.base.base
+                      toplevel
+                    ]
+                    ++ diskoModules
+                    ++ homeManagerModules
+                    ++ nixosUserModules
+                    ++ builtins.attrValues self.nixosModules
+                    ++ lib.optional (homeManagerModules != [ ]) inputs.home-manager.nixosModules.default;
+                  };
+              in
+              config.hosts.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
+
+            installers =
+              let
+                intoInstaller =
+                  host:
+                  { system, ... }:
+                  let
+                    value =
+                      let
+                        toplevel =
+                          {
+                            lib,
+                            modulesPath,
+                            pkgs,
+                            ...
+                          }:
+                          {
+                            imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-base.nix" ];
+
+                            environment = {
+                              etc."install-closure".source =
+                                let
+                                  closureInfo =
+                                    let
+                                      rootPaths =
+                                        let
+                                          h =
+                                            let
+                                              canTouchEfiVariables = { lib, ... }: {
+                                                boot.loader.efi.canTouchEfiVariables = lib.mkVMOverride true;
+                                              };
+                                            in
+                                            self.nixosConfigurations."${host}".extendModules { modules = [ canTouchEfiVariables ]; };
+
+                                          inputs =
+                                            let
+                                              dfs =
+                                                visited: current:
+                                                let
+                                                  v = visited // {
+                                                    "${current.narHash}" = true;
+                                                  };
+                                                in
+                                                (current.inputs or { })
+                                                |> builtins.attrValues
+                                                |> builtins.filter (w: !(v ? "${w.narHash}"))
+                                                |> builtins.map (w: dfs v w)
+                                                |> lib.flatten;
+                                            in
+                                            dfs { } self |> builtins.map ({ outPath, ... }: outPath);
+                                        in
+                                        [
+                                          h.config.system.build.toplevel
+                                          h.config.system.build.diskoScript
+                                          h.pkgs.stdenv
+
+                                          # https://github.com/NixOS/nixpkgs/blob/f2fd33a198a58c4f3d53213f01432e4d88474956/nixos/modules/system/activation/top-level.nix#L342
+                                          h.pkgs.perlPackages.ConfigIniFiles
+                                          h.pkgs.perlPackages.FileSlurp
+
+                                          (h.pkgs.closureInfo { rootPaths = [ ]; })
+                                        ]
+                                        ++ inputs;
+                                    in
+                                    pkgs.closureInfo { inherit rootPaths; };
+                                in
+                                "${closureInfo}/store-paths";
+
+                              systemPackages =
+                                let
+                                  installer = pkgs.writeShellScriptBin "install-${host}" "exec ${lib.getExe' pkgs.disko "disko-install"} --flake \"${self}#${host}\"";
+                                in
+                                [ installer ];
+                            };
+
+                            isoImage.edition = host;
+                          };
+                      in
+                      {
+                        inherit system;
+                        modules = [ toplevel ];
+                      };
+                  in
+                  lib.nameValuePair (installerName host) value;
+              in
+              lib.mapAttrs' intoInstaller hostsWithInstaller;
+          in
+          lib.attrsets.unionOfDisjoint hosts installers;
+      };
+
+      disko =
         let
-          intoNixosConfiguration =
+          intoExported =
+            exported:
             {
-              disko,
+              enable,
+              base,
               settings,
-              system,
-              toplevel,
-              users,
               ...
             }:
             let
-              diskoModules =
-                let
-                  diskoConfigurations =
-                    disko.exports
-                    |> builtins.mapAttrs (exported: _: config.configurations.disko."${exported}")
-                    |> builtins.attrValues;
-                in
-                lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
-
-              enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
-
-              homeManagerModules =
-                let
-                  intoHomeManagerModule = user: {
-                    home-manager.users."${user}" = {
-                      imports = config.configurations.home."${user}".modules;
-                    };
-                  };
-                in
-                enabledUsers
-                |> lib.filterAttrs (_: { home, ... }: home.enable)
-                |> builtins.attrNames
-                |> builtins.map intoHomeManagerModule;
-
-              nixosUserModules =
-                enabledUsers |> builtins.attrNames |> builtins.map (user: config.users."${user}".nixos.nixosModule);
+              exports = {
+                exports."${exported}" = lib.mkForce { inherit enable settings; };
+              };
             in
-            {
-              inherit system;
-
-              modules = [
-                { _module.args = { inherit settings; }; }
-                config.hosts.base.base
-                toplevel
-              ]
-              ++ diskoModules
-              ++ homeManagerModules
-              ++ nixosUserModules
-              ++ builtins.attrValues self.nixosModules
-              ++ lib.optional (homeManagerModules != [ ]) inputs.home-manager.nixosModules.default;
-            };
+            lib.nameValuePair base exports;
         in
-        config.hosts.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
-    };
+        config.hosts.hosts
+        |> builtins.mapAttrs (_: { disko, ... }: disko)
+        |> lib.filterAttrs (_: { enable, ... }: enable)
+        |> lib.concatMapAttrs (_: { exports, ... }: exports)
+        |> lib.mapAttrs' intoExported;
 
-    disko =
-      let
-        intoExported =
-          exported:
-          {
-            enable,
-            base,
-            settings,
-            ...
-          }:
-          let
-            exports = {
-              exports."${exported}" = lib.mkForce { inherit enable settings; };
+      users =
+        let
+          intoUsers =
+            {
+              settings,
+              system,
+              users,
+              ...
+            }:
+            users |> builtins.mapAttrs (_: value: value // { inherit settings system; });
+
+          markAsExported = { settings, system, ... }: {
+            home.exported = lib.mkForce {
+              enable = true;
+              inherit settings system;
             };
-          in
-          lib.nameValuePair base exports;
-      in
-      config.hosts.hosts
-      |> builtins.mapAttrs (_: { disko, ... }: disko)
-      |> lib.filterAttrs (_: { enable, ... }: enable)
-      |> lib.concatMapAttrs (_: { exports, ... }: exports)
-      |> lib.mapAttrs' intoExported;
-
-    users =
-      let
-        intoUsers =
-          {
-            settings,
-            system,
-            users,
-            ...
-          }:
-          users |> builtins.mapAttrs (_: value: value // { inherit settings system; });
-
-        markAsExported = { settings, system, ... }: {
-          home.exported = lib.mkForce {
-            enable = true;
-            inherit settings system;
           };
-        };
-      in
-      config.hosts.hosts
-      |> lib.concatMapAttrs (_: intoUsers)
-      |> lib.filterAttrs (_: { enable, home, ... }: enable && home.enable)
-      |> builtins.mapAttrs (_: markAsExported);
-  };
+        in
+        config.hosts.hosts
+        |> lib.concatMapAttrs (_: intoUsers)
+        |> lib.filterAttrs (_: { enable, home, ... }: enable && home.enable)
+        |> builtins.mapAttrs (_: markAsExported);
+
+      perSystem = { system, ... }: {
+        packages =
+          let
+            intoIsoImage =
+              host: _:
+              let
+                inherit (self.nixosConfigurations."${installerName host}".config.system.build) isoImage;
+              in
+              lib.nameValuePair isoImage.isoName isoImage;
+          in
+          hostsWithInstaller
+          |> lib.filterAttrs (_: value: value.system == system)
+          |> lib.mapAttrs' intoIsoImage;
+      };
+    };
 }
