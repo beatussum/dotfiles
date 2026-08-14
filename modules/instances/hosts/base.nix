@@ -38,11 +38,15 @@
           wireless.enable = true;
         };
 
-        nix.settings.experimental-features = [
-          "flakes"
-          "nix-command"
-          "pipe-operators"
-        ];
+        nix.settings = {
+          use-xdg-base-directories = true;
+
+          experimental-features = [
+            "flakes"
+            "nix-command"
+            "pipe-operators"
+          ];
+        };
 
         services = {
           openssh.generateHostKeys = true;
