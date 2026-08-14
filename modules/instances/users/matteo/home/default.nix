@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   users.matteo.home.toplevel =
     {
@@ -7,6 +8,8 @@
       ...
     }:
     {
+      imports = [ inputs.sops-nix.homeManagerModules.default ];
+
       modules = {
         caelestia.enable = true;
         eza.enable = true;
@@ -29,8 +32,8 @@
           enable = true;
 
           secrets = {
-            usernameFile = config.modules.sops.secrets."services/anki/username".path;
-            keyFile = config.modules.sops.secrets."services/anki/key".path;
+            usernameFile = config.sops.secrets."services/anki/username".path;
+            keyFile = config.sops.secrets."services/anki/key".path;
           };
         };
 
@@ -38,23 +41,9 @@
           enable = true;
 
           secrets = {
-            api_key = config.modules.sops.secrets."services/filen/api_key".path;
-            email = config.modules.sops.secrets."services/filen/email".path;
-            password = config.modules.sops.secrets."services/filen/password".path;
-          };
-        };
-
-        sops = {
-          enable = true;
-          defaultSopsFile = ./secrets.yaml;
-
-          secrets = {
-            "services/anki/username" = { };
-            "services/anki/key" = { };
-
-            "services/filen/api_key" = { };
-            "services/filen/email" = { };
-            "services/filen/password" = { };
+            api_key = config.sops.secrets."services/filen/api_key".path;
+            email = config.sops.secrets."services/filen/email".path;
+            password = config.sops.secrets."services/filen/password".path;
           };
         };
       };
@@ -78,6 +67,24 @@
         awww.enable = true;
         protonmail-bridge.enable = true;
         ssh-agent.enable = true;
+      };
+
+      sops = {
+        defaultSopsFile = ./secrets.yaml;
+
+        age = {
+          generateKey = true;
+          keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+        };
+
+        secrets = {
+          "services/anki/username" = { };
+          "services/anki/key" = { };
+
+          "services/filen/api_key" = { };
+          "services/filen/email" = { };
+          "services/filen/password" = { };
+        };
       };
 
       home = {

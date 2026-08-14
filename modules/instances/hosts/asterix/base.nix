@@ -20,11 +20,6 @@
           hyprland.enable = true;
           l10n.enable = true;
           sddm.enable = true;
-
-          sops = {
-            enable = true;
-            defaultSopsFile = ./secrets.yaml;
-          };
         };
 
         boot.kernelModules = [ "iwlwifi" ];
@@ -33,6 +28,7 @@
         networking.hostName = "asterix";
         programs.fuse.enable = true;
         services.openssh.enable = true;
+        sops.defaultSopsFile = ./secrets.yaml;
         system.stateVersion = "26.11";
       };
 

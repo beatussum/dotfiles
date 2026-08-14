@@ -2,7 +2,7 @@
 {
   hosts.base = {
     base =
-      { pkgs, ... }:
+      { config, pkgs, ... }:
       {
         imports = [ inputs.lanzaboote.nixosModules.default ];
 
@@ -54,6 +54,11 @@
           udisks2.enable = true;
           upower.enable = true;
         };
+
+        sops.age.sshKeyPaths =
+          config.services.openssh.hostKeys
+          |> builtins.filter ({ type, ... }: type == "ed25519")
+          |> builtins.map ({ path, ... }: path);
 
         users = {
           mutableUsers = false;
