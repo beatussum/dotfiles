@@ -1,11 +1,12 @@
 { lib }:
-{
-  mkEnableModule =
+let
+  mkModule =
     {
-      imports ? [ ],
+      extraOptions,
+      imports,
       module,
       name,
-      option ? lib.toLower name,
+      option,
     }:
     let
       args = (builtins.functionArgs m) // (builtins.functionArgs ret);
@@ -25,7 +26,8 @@
               type = lib.types.submodule {
                 options = {
                   enable = lib.mkEnableOption name;
-                };
+                }
+                // extraOptions;
               };
             };
           };
@@ -34,6 +36,77 @@
         };
     in
     lib.setFunctionArgs ret args;
+in
+{
+  mkEnableModule =
+    {
+      imports ? [ ],
+      module,
+      name,
+      option ? lib.toLower name,
+    }:
+    mkModule {
+      extraOptions = { };
+
+      inherit
+        imports
+        module
+        name
+        option
+        ;
+    };
+
+  mkSecretModule =
+    {
+      imports ? [ ],
+      module,
+      name,
+      option ? lib.toLower name,
+      secrets,
+    }:
+    let
+      extraOptions = {
+        secrets =
+          let
+            type =
+              let
+                intoSecret =
+                  key: args:
+                  lib.mkOption {
+                    example = lib.literalExpression "config.modules.sops.secrets.\"${key}\".path";
+                    type = lib.types.str;
+                  }
+                  // args;
+              in
+              lib.types.submodule { options = builtins.mapAttrs intoSecret secrets; };
+          in
+          lib.mkOption {
+            inherit type;
+
+            description = ''
+              Sensitive configuration values such as passwords, API keys, and tokens. These
+              must be provided as file paths to the secrets, which will be read at activation
+              time.
+            '';
+
+            example = lib.literalExpression ''
+              {
+                foo = config.modules.sops.secrets."foo".path;
+                bar = config.modules.sops.secrets."bar".path;
+              }
+            '';
+          };
+      };
+    in
+    mkModule {
+      inherit
+        extraOptions
+        imports
+        module
+        name
+        option
+        ;
+    };
 
   options = {
     settings = lib.mkOption {
