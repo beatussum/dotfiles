@@ -88,8 +88,6 @@
       };
 
       home = {
-        homeDirectory = "/home/matteo";
-        username = "matteo";
         stateVersion = "26.05";
 
         packages = with pkgs; [

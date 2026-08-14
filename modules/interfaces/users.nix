@@ -56,6 +56,19 @@
                       description = "The top level Home Manager module.";
                       example = lib.literalExpression "{ }";
                       type = lib.types.deferredModule;
+
+                      apply =
+                        module:
+                        lib.mkMerge [
+                          module
+
+                          {
+                            home = {
+                              homeDirectory = "/home/${name}";
+                              username = "${name}";
+                            };
+                          }
+                        ];
                     };
                   };
                 };
