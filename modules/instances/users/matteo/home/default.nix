@@ -29,9 +29,9 @@
           enable = true;
 
           secrets = {
-            api_key = config.sops.secrets."services/filen/api_key".path;
-            email = config.sops.secrets."services/filen/email".path;
-            password = config.sops.secrets."services/filen/password".path;
+            api_key = config.modules.sops.secrets."services/filen/api_key".path;
+            email = config.modules.sops.secrets."services/filen/email".path;
+            password = config.modules.sops.secrets."services/filen/password".path;
           };
         };
 
@@ -39,11 +39,11 @@
           enable = true;
           defaultSopsFile = ./secrets.yaml;
 
-          secrets = [
-            "services/filen/api_key"
-            "services/filen/email"
-            "services/filen/password"
-          ];
+          secrets = {
+            "services/filen/api_key" = { };
+            "services/filen/email" = { };
+            "services/filen/password" = { };
+          };
         };
       };
 
