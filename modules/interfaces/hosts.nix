@@ -316,6 +316,9 @@
                           {
                             imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-base.nix" ];
 
+                            isoImage.edition = host;
+                            nix.settings.substitute = false;
+
                             environment = {
                               etc."install-closure".source =
                                 let
@@ -371,8 +374,6 @@
                                 in
                                 [ installer ];
                             };
-
-                            isoImage.edition = host;
                           };
                       in
                       {
