@@ -58,6 +58,7 @@
       programs = {
         bat.enable = true;
         discord.enable = true;
+        gpg.enable = true;
         nix-index.enable = true;
         nix-your-shell.enable = true;
         zoxide.enable = true;
@@ -67,6 +68,11 @@
         awww.enable = true;
         protonmail-bridge.enable = true;
         ssh-agent.enable = true;
+
+        gpg-agent = {
+          enable = true;
+          pinentry.package = pkgs.pinentry-qt;
+        };
       };
 
       sops = {
