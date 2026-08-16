@@ -21,7 +21,7 @@ in
 
             exports.base = {
               enable = true;
-              device = "/dev/sda";
+              settings.device = "/dev/sda";
             };
           };
         }

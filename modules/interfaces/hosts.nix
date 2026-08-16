@@ -87,12 +87,8 @@
                         {
                           disko = {
                             enable = true;
-
-                            exports.asterix = {
-                              enable = true;
-                              base = "base";
-                              settings.device = "/dev/nvme0n1";
-                            };
+                            base = "base";
+                            settings.device = "/dev/nvme0n1";
                           };
                         }
                       '';
@@ -100,37 +96,12 @@
                       type = lib.types.submodule {
                         options = {
                           enable = lib.mkEnableOption "disko";
+                          inherit (dotfiles-lib.options.disko) settings;
 
-                          exports = lib.mkOption {
-                            default = { };
-                            description = "Exported disko configuration declarations.";
-
-                            example = lib.literalExpression ''
-                              {
-                                exports.asterix = {
-                                  enable = true;
-                                  base = "base";
-                                  settings.device = "/dev/nvme0n1";
-                                };
-                              }
-                            '';
-
-                            type =
-                              let
-                                diskoType = lib.types.submodule {
-                                  options = {
-                                    enable = lib.mkEnableOption "the disko configuration";
-                                    inherit (dotfiles-lib.options.disko) settings;
-
-                                    base = lib.mkOption {
-                                      description = "The disko configuration the export is based on.";
-                                      example = lib.literalExpression "\"base\"";
-                                      type = lib.types.str;
-                                    };
-                                  };
-                                };
-                              in
-                              lib.types.attrsOf diskoType;
+                          base = lib.mkOption {
+                            description = "The disko configuration the export is based on.";
+                            example = lib.literalExpression "\"base\"";
+                            type = lib.types.str;
                           };
                         };
                       };
@@ -258,14 +229,10 @@
                     enabledHomeUsers = enabledUsers |> lib.filterAttrs (_: { home, ... }: home.enable);
                     enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
 
-                    diskoModules =
-                      let
-                        diskoConfigurations =
-                          disko.exports
-                          |> builtins.attrNames
-                          |> builtins.map (exported: config.configurations.disko."${exported}");
-                      in
-                      lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
+                    diskoModules = lib.optionals disko.enable [
+                      inputs.disko.nixosModules.default
+                      config.configurations.disko."${host}"
+                    ];
 
                     homeManagerModules =
                       let
@@ -419,7 +386,6 @@
         config.hosts.hosts
         |> builtins.mapAttrs (_: { disko, ... }: disko)
         |> lib.filterAttrs (_: { enable, ... }: enable)
-        |> lib.concatMapAttrs (_: { exports, ... }: exports)
         |> lib.mapAttrs' intoExported;
 
       users =

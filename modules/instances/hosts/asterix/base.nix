@@ -4,12 +4,8 @@
 
     disko = {
       enable = true;
-
-      exports.asterix = {
-        enable = true;
-        base = "base";
-        settings.device = "/dev/nvme0n1";
-      };
+      base = "base";
+      settings.device = "/dev/nvme0n1";
     };
 
     toplevel =
