@@ -274,7 +274,7 @@
                         };
                       in
                       enabledUsers
-                      |> lib.filterAttrs (_: { home, ... }: home.enable)
+                      |> lib.filterAttrs (_: { home, ... }: home.enable && home.asNixosModule)
                       |> builtins.attrNames
                       |> builtins.map intoHomeManagerModule;
 
