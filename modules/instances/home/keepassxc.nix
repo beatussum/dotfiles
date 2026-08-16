@@ -6,6 +6,34 @@
         programs.keepassxc = {
           autostart = true;
           enable = true;
+
+          settings = {
+            Browser.Enabled = true;
+            FdoSecrets.Enabled = true;
+
+            General = {
+              BackupBeforeSave = true;
+              BackupFilePathPattern = "backups/{DB_FILENAME}.kdbx/{DB_FILENAME}-{TIME:yyyyMMdd_hhmmss}.old.kdbx";
+            };
+
+            GUI = {
+              MinimizeOnClose = true;
+              MinimizeToTray = true;
+              ShowTrayIcon = true;
+              TrayIconAppearance = "monochrome-light";
+            };
+
+            Security = {
+              ClearClipboardTimeout = 20;
+              Security_HideNotes = true;
+            };
+
+            SSHAgent = {
+              Enabled = true;
+              UseOpenSSH = true;
+              UsePageant = false;
+            };
+          };
         };
       };
     in
