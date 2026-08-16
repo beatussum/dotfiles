@@ -23,11 +23,8 @@
         };
 
         boot.kernelModules = [ "iwlwifi" ];
-        environment.systemPackages = with pkgs; [ home-manager ];
         hardware.enableRedistributableFirmware = true;
-        networking.hostName = "asterix";
         programs.fuse.enable = true;
-        services.openssh.enable = true;
         sops.defaultSopsFile = ./secrets.yaml;
         system.stateVersion = "26.11";
       };

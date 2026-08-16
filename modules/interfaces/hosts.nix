@@ -245,6 +245,7 @@
             hosts =
               let
                 intoNixosConfiguration =
+                  host:
                   {
                     disko,
                     settings,
@@ -254,16 +255,17 @@
                     ...
                   }:
                   let
+                    enabledHomeUsers = enabledUsers |> lib.filterAttrs (_: { home, ... }: home.enable);
+                    enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
+
                     diskoModules =
                       let
                         diskoConfigurations =
                           disko.exports
-                          |> builtins.mapAttrs (exported: _: config.configurations.disko."${exported}")
-                          |> builtins.attrValues;
+                          |> builtins.attrNames
+                          |> builtins.map (exported: config.configurations.disko."${exported}");
                       in
                       lib.optionals disko.enable ([ inputs.disko.nixosModules.default ] ++ diskoConfigurations);
-
-                    enabledUsers = users |> lib.filterAttrs (_: { enable, ... }: enable);
 
                     homeManagerModules =
                       let
@@ -273,8 +275,8 @@
                           };
                         };
                       in
-                      enabledUsers
-                      |> lib.filterAttrs (_: { home, ... }: home.enable && home.asNixosModule)
+                      enabledHomeUsers
+                      |> lib.filterAttrs (_: { home, ... }: home.asNixosModule)
                       |> builtins.attrNames
                       |> builtins.map intoHomeManagerModule;
 
@@ -284,19 +286,28 @@
                   {
                     inherit system;
 
-                    modules = [
-                      { _module.args = { inherit settings; }; }
-                      config.hosts.base.base
-                      toplevel
-                    ]
-                    ++ diskoModules
-                    ++ homeManagerModules
-                    ++ nixosUserModules
-                    ++ builtins.attrValues self.nixosModules
-                    ++ lib.optional (homeManagerModules != [ ]) inputs.home-manager.nixosModules.default;
+                    modules =
+                      let
+                        installHomeManager = { pkgs, ... }: { environment.defaultPackages = [ pkgs.home-manager ]; };
+                      in
+                      [
+                        config.hosts.base.base
+                        toplevel
+
+                        {
+                          _module.args = { inherit settings; };
+                          networking.hostName = host;
+                        }
+                      ]
+                      ++ diskoModules
+                      ++ homeManagerModules
+                      ++ nixosUserModules
+                      ++ builtins.attrValues self.nixosModules
+                      ++ lib.optional (enabledHomeUsers != { }) installHomeManager
+                      ++ lib.optional (homeManagerModules != [ ]) inputs.home-manager.nixosModules.default;
                   };
               in
-              config.hosts.hosts |> builtins.mapAttrs (_: intoNixosConfiguration);
+              config.hosts.hosts |> builtins.mapAttrs intoNixosConfiguration;
 
             installers =
               let
