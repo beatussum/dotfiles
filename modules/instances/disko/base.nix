@@ -1,115 +1,121 @@
 {
-  disko.base.toplevel = { device }: {
-    disk = {
-      main = {
-        name = "asterix";
-        type = "disk";
-        inherit device;
+  disko.base.toplevel =
+    {
+      device,
+      enrollFido2 ? true,
+    }:
+    {
+      disk = {
+        main = {
+          name = "asterix";
+          type = "disk";
+          inherit device;
 
-        content = {
-          type = "gpt";
+          content = {
+            type = "gpt";
 
-          partitions = {
-            esp = {
-              type = "EF00";
-              name = "asterix";
-              label = "asterix";
-              size = "512M";
-
-              content = {
-                type = "filesystem";
-                mountpoint = "/boot";
-                format = "vfat";
-
-                mountOptions = [
-                  "defaults"
-                  "nosuid"
-                  "nodev"
-                  "noexec"
-                  "relatime"
-                  "umask=0077"
-                ];
-              };
-            };
-
-            luks = {
-              type = "8309";
-              name = "crypted";
-              label = "crypted";
-              size = "100%";
-
-              content = {
-                type = "luks";
-                name = "crypted";
-                # enrollFido2 = true;
+            partitions = {
+              esp = {
+                type = "EF00";
+                name = "asterix";
+                label = "asterix";
+                size = "512M";
 
                 content = {
-                  type = "btrfs";
+                  type = "filesystem";
+                  mountpoint = "/boot";
+                  format = "vfat";
 
-                  subvolumes = {
-                    "@" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                      ];
+                  mountOptions = [
+                    "defaults"
+                    "nosuid"
+                    "nodev"
+                    "noexec"
+                    "relatime"
+                    "umask=0077"
+                  ];
+                };
+              };
 
-                      mountpoint = "/";
-                    };
+              luks = {
+                type = "8309";
+                name = "crypted";
+                label = "crypted";
+                size = "100%";
 
-                    "@home" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                        "nodev"
-                        "nosuid"
-                      ];
+                content = {
+                  type = "luks";
+                  name = "crypted";
+                  inherit enrollFido2;
 
-                      mountpoint = "/home";
-                    };
+                  content = {
+                    type = "btrfs";
 
-                    "@local" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                        "nodev"
-                      ];
+                    subvolumes = {
+                      "@" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                        ];
 
-                      mountpoint = "/usr/local";
-                    };
+                        mountpoint = "/";
+                      };
 
-                    "@nix" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                        "nodev"
-                      ];
+                      "@home" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                          "nodev"
+                          "nosuid"
+                        ];
 
-                      mountpoint = "/nix";
-                    };
+                        mountpoint = "/home";
+                      };
 
-                    "@root" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                        "nodev"
-                        "nosuid"
-                      ];
+                      "@local" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                          "nodev"
+                        ];
 
-                      mountpoint = "/root";
-                    };
+                        mountpoint = "/usr/local";
+                      };
 
-                    "@var" = {
-                      mountOptions = [
-                        "defaults"
-                        "noatime"
-                        "nodev"
-                      ];
+                      "@nix" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                          "nodev"
+                        ];
 
-                      mountpoint = "/var";
+                        mountpoint = "/nix";
+                      };
 
-                      swap."swapfile" = {
-                        size = "16G";
-                        path = "swapfile";
+                      "@root" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                          "nodev"
+                          "nosuid"
+                        ];
+
+                        mountpoint = "/root";
+                      };
+
+                      "@var" = {
+                        mountOptions = [
+                          "defaults"
+                          "noatime"
+                          "nodev"
+                        ];
+
+                        mountpoint = "/var";
+
+                        swap."swapfile" = {
+                          size = "16G";
+                          path = "swapfile";
+                        };
                       };
                     };
                   };
@@ -120,5 +126,4 @@
         };
       };
     };
-  };
 }

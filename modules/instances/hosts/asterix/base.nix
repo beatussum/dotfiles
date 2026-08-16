@@ -5,7 +5,11 @@
     disko = {
       enable = true;
       base = "base";
-      settings.device = "/dev/nvme0n1";
+
+      settings = {
+        device = "/dev/nvme0n1";
+        enrollFido2 = false;
+      };
     };
 
     toplevel =
