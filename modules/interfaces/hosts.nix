@@ -378,17 +378,16 @@
               settings,
               ...
             }:
-            let
-              exports = {
-                exports."${exported}" = lib.mkForce { inherit enable settings; };
-              };
-            in
-            lib.nameValuePair base exports;
+            {
+              "${base}".exports."${exported}" = lib.mkForce { inherit enable settings; };
+            };
         in
         config.hosts.hosts
         |> builtins.mapAttrs (_: { disko, ... }: disko)
         |> lib.filterAttrs (_: { enable, ... }: enable)
-        |> lib.mapAttrs' intoExported;
+        |> builtins.mapAttrs intoExported
+        |> builtins.attrValues
+        |> lib.mkMerge;
 
       users =
         let
