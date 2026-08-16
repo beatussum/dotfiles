@@ -41,7 +41,9 @@
                       ];
                     };
 
-                    sops.secrets."${secret}" = { };
+                    sops.secrets."${secret}" = {
+                      sopsFile = ./secrets.yaml;
+                    };
                   };
               in
               builtins.map intoProfile [
