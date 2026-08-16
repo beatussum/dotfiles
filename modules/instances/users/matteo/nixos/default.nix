@@ -9,9 +9,13 @@
       { pkgs, ... }:
       {
         description = "Mattéo Rossillol‑‑Laruelle";
-        extraGroups = [ "wheel" ];
         isNormalUser = true;
         shell = pkgs.bash;
+
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+        ];
       };
   };
 }

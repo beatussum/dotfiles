@@ -11,7 +11,7 @@ creation_rules:
         - *asterix # matteo is an asterix' user
         - *matteo
 
-  - path_regex: modules/instances/toplevel/hosts/asterix/secrets.yaml
+  - path_regex: modules/instances/hosts/asterix/secrets.yaml
     key_groups:
     - age:
       - *asterix
