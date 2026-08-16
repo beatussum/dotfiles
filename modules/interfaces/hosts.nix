@@ -319,15 +319,19 @@
                                               dfs =
                                                 visited: current:
                                                 let
-                                                  v = visited // {
-                                                    "${current.narHash}" = true;
-                                                  };
+                                                  children =
+                                                    let
+                                                      v = visited // {
+                                                        "${current.narHash}" = true;
+                                                      };
+                                                    in
+                                                    (current.inputs or { })
+                                                    |> builtins.attrValues
+                                                    |> builtins.filter (w: !(v."${w.narHash}" or false))
+                                                    |> builtins.map (w: dfs v w)
+                                                    |> lib.flatten;
                                                 in
-                                                (current.inputs or { })
-                                                |> builtins.attrValues
-                                                |> builtins.filter (w: !(v ? "${w.narHash}"))
-                                                |> builtins.map (w: dfs v w)
-                                                |> lib.flatten;
+                                                [ current ] ++ children;
                                             in
                                             dfs { } self |> builtins.map ({ outPath, ... }: outPath);
                                         in
