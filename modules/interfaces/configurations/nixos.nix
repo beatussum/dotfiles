@@ -22,7 +22,7 @@
 
       type =
         let
-          submodule = lib.types.submodule {
+          configurationSubmodule = { config, lib, ... }: {
             options = {
               inherit (dotfiles-lib.options) system;
 
@@ -31,15 +31,27 @@
                 example = lib.literalExpression "[ ]";
                 type = with lib.types; listOf deferredModule;
               };
+
+              configuration = lib.mkOption {
+                description = "The configuration forwarded to `flake.nixosConfigurations`.";
+                example = lib.literalExpression "{ }";
+                internal = true;
+                type = lib.types.raw;
+              };
+            };
+
+            config = {
+              configuration = inputs.nixpkgs.lib.nixosSystem { inherit (config) modules system; };
             };
           };
         in
-        lib.types.attrsOf submodule;
+        with lib.types;
+        attrsOf (submodule configurationSubmodule);
     };
   };
 
   config = {
     flake.nixosConfigurations =
-      config.configurations.nixos |> builtins.mapAttrs (_: value: inputs.nixpkgs.lib.nixosSystem value);
+      config.configurations.nixos |> builtins.mapAttrs (_: { configuration, ... }: configuration);
   };
 }

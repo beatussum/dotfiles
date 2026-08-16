@@ -310,7 +310,9 @@
                                                 boot.loader.efi.canTouchEfiVariables = lib.mkVMOverride true;
                                               };
                                             in
-                                            self.nixosConfigurations."${host}".extendModules { modules = [ canTouchEfiVariables ]; };
+                                            config.configurations.nixos."${host}".configuration.extendModules {
+                                              modules = [ canTouchEfiVariables ];
+                                            };
 
                                           inputs =
                                             let
@@ -417,7 +419,9 @@
             intoIsoImage =
               host: _:
               let
-                inherit (self.nixosConfigurations."${installerName host}".config.system.build) isoImage;
+                inherit (config.configurations.nixos."${installerName host}".configuration.config.system.build)
+                  isoImage
+                  ;
               in
               lib.nameValuePair isoImage.isoName isoImage;
           in
