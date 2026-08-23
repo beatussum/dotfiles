@@ -56,26 +56,20 @@
           nitrokey.enable = true;
         };
 
-        modules.networkmanager = {
-          enable = true;
+        modules = {
+          nix.enable = true;
 
-          ssids =
-            let
-              withPskFile = _: { pskFileName, ... }: {
-                pskFile = config.sops.secrets."${pskFileName}".path;
-              };
-            in
-            builtins.mapAttrs withPskFile ssidsWithPskFileName;
-        };
+          networkmanager = {
+            enable = true;
 
-        nix.settings = {
-          use-xdg-base-directories = true;
-
-          experimental-features = [
-            "flakes"
-            "nix-command"
-            "pipe-operators"
-          ];
+            ssids =
+              let
+                withPskFile = _: { pskFileName, ... }: {
+                  pskFile = config.sops.secrets."${pskFileName}".path;
+                };
+              in
+              builtins.mapAttrs withPskFile ssidsWithPskFileName;
+          };
         };
 
         services = {
