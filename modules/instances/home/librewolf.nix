@@ -3,10 +3,7 @@
   flake.homeModules.librewolf =
     let
       module =
-        {
-          pkgs,
-          ...
-        }:
+        { pkgs, ... }:
         {
           stylix.targets.librewolf = {
             colors.enable = true;
@@ -27,7 +24,6 @@
                 force = true;
 
                 packages = [
-                  firefox-color
                   keepassxc-browser
                   libredirect
                   return-youtube-dislikes
