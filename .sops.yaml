@@ -16,3 +16,11 @@ creation_rules:
         - *obelix  # matteo is an obelix' user
         - *matteo_at_asterix
         - *matteo_at_obelix
+
+  - path_regex: modules/instances/hosts/secrets.yaml
+    key_groups:
+      - age:
+        - *asterix # matteo is an asterix' user
+        - *obelix  # matteo is an obelix' user
+        - *matteo_at_asterix
+        - *matteo_at_obelix
