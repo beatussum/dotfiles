@@ -1,13 +1,15 @@
 {
   disko.base.toplevel =
     {
+      name,
       device,
       enrollFido2 ? true,
+      ...
     }:
     {
       disk = {
         main = {
-          name = "asterix";
+          inherit name;
           type = "disk";
           inherit device;
 
@@ -17,8 +19,8 @@
             partitions = {
               esp = {
                 type = "EF00";
-                name = "asterix";
-                label = "asterix";
+                inherit name;
+                label = name;
                 size = "512M";
 
                 content = {

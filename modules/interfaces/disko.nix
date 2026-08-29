@@ -50,7 +50,13 @@ in
                       let
                         inherit (config) toplevel;
                       in
-                      { config, lib, ... }: {
+                      {
+                        name,
+                        config,
+                        lib,
+                        ...
+                      }:
+                      {
                         options = {
                           enable = lib.mkEnableOption "exporting";
                           inherit (dotfiles-lib.options.disko) settings;
@@ -64,7 +70,13 @@ in
                         };
 
                         config = {
-                          module = lib.mkDefault ((lib.toFunction toplevel) config.settings);
+                          module =
+                            let
+                              settings = config.settings // {
+                                inherit name;
+                              };
+                            in
+                            lib.mkDefault ((lib.toFunction toplevel) settings);
                         };
                       };
                   in
