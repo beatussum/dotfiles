@@ -9,8 +9,25 @@
     };
 
     toplevel =
-      { config, pkgs, ... }:
       {
+        config,
+        lib,
+        pkgs,
+        ...
+      }:
+      {
+        boot = {
+          kernelModules = [ "kvm-intel" ];
+
+          initrd.availableKernelModules = [
+            "ahci"
+            "nvme"
+            "sd_mod"
+            "usbhid"
+            "xhci_pci"
+          ];
+        };
+
         modules = {
           htop.enable = true;
           hyprland.enable = true;
@@ -18,6 +35,7 @@
           sddm.enable = true;
         };
 
+        hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
         programs.fuse.enable = true;
         sops.defaultSopsFile = ./secrets.yaml;
         system.stateVersion = "26.11";
