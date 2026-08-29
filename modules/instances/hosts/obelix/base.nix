@@ -5,7 +5,7 @@
     disko = {
       enable = true;
       base = "base";
-      settings.device = "/dev/nvme0n1";
+      settings.device = "/dev/nvme1n1";
     };
 
     toplevel =
