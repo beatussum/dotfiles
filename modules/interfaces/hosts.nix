@@ -301,66 +301,62 @@
                     }:
                     {
                       imports = [
-                        "${modulesPath}/installer/cd-dvd/installation-cd-base.nix"
+                        "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix"
                       ]
                       ++ builtins.attrValues self.nixosModules;
 
                       _module.args = { inherit settings; };
-                      isoImage.edition = host;
-                      nix.settings.substitute = false;
 
-                      environment = {
-                        etc."install-closure".source =
+                      environment.systemPackages =
+                        let
+                          installer = pkgs.writeShellScriptBin "install-${host}" ''
+                            exec ${lib.getExe' pkgs.disko "disko-install"} \
+                              --flake "${self}#${installedName}" \
+                              "$@"
+                          '';
+                        in
+                        [ installer ];
+
+                      isoImage = {
+                        edition = host;
+
+                        storeContents =
                           let
-                            closureInfo =
+                            h = config.configurations.nixos."${installedName}".configuration;
+
+                            inputs =
                               let
-                                rootPaths =
+                                dfs =
+                                  visited: current:
                                   let
-                                    h = config.configurations.nixos."${installedName}".configuration;
-
-                                    inputs =
+                                    children =
                                       let
-                                        dfs =
-                                          visited: current:
-                                          let
-                                            children =
-                                              let
-                                                v = visited // {
-                                                  "${current.narHash}" = true;
-                                                };
-                                              in
-                                              (current.inputs or { })
-                                              |> builtins.attrValues
-                                              |> builtins.filter (w: !(v."${w.narHash}" or false))
-                                              |> builtins.map (w: dfs v w)
-                                              |> lib.flatten;
-                                          in
-                                          [ current ] ++ children;
+                                        v = visited // {
+                                          "${current.narHash}" = true;
+                                        };
                                       in
-                                      dfs { } self |> builtins.map ({ outPath, ... }: outPath);
+                                      (current.inputs or { })
+                                      |> builtins.attrValues
+                                      |> builtins.filter (w: !(v."${w.narHash}" or false))
+                                      |> builtins.map (w: dfs v w)
+                                      |> lib.flatten;
                                   in
-                                  [
-                                    h.config.system.build.toplevel
-                                    h.config.system.build.diskoScript
-                                    h.pkgs.stdenv
-
-                                    # https://github.com/NixOS/nixpkgs/blob/f2fd33a198a58c4f3d53213f01432e4d88474956/nixos/modules/system/activation/top-level.nix#L342
-                                    h.pkgs.perlPackages.ConfigIniFiles
-                                    h.pkgs.perlPackages.FileSlurp
-
-                                    (h.pkgs.closureInfo { rootPaths = [ ]; })
-                                  ]
-                                  ++ inputs;
+                                  [ current ] ++ children;
                               in
-                              pkgs.closureInfo { inherit rootPaths; };
+                              dfs { } self |> builtins.map ({ outPath, ... }: outPath);
                           in
-                          "${closureInfo}/store-paths";
+                          [
+                            h.config.system.build.toplevel
+                            h.config.system.build.diskoScript
+                            h.config.system.build.diskoScript.drvPath
+                            h.pkgs.stdenv.drvPath
+                            h.pkgs.base16-schemes
 
-                        systemPackages =
-                          let
-                            installer = pkgs.writeShellScriptBin "install-${host}" "exec ${lib.getExe' pkgs.disko "disko-install"} --flake \"${self}#${host}\"";
-                          in
-                          [ installer ];
+                            # https://github.com/NixOS/nixpkgs/blob/f2fd33a198a58c4f3d53213f01432e4d88474956/nixos/modules/system/activation/top-level.nix#L342
+                            h.pkgs.perlPackages.ConfigIniFiles
+                            h.pkgs.perlPackages.FileSlurp
+                          ]
+                          ++ inputs;
                       };
 
                       modules = {
@@ -375,11 +371,48 @@
                       addModules = prev: {
                         modules =
                           let
+                            disableNetworkManager = { lib, ... }: { modules.networkmanager.enable = lib.mkVMOverride false; };
+
+                            disableLanzabooteModule = { lib, ... }: {
+                              boot.loader.systemd-boot.enable = lib.mkVMOverride true;
+                              modules.lanzaboote.enable = lib.mkVMOverride false;
+                            };
+
+                            disablePasswordModule = { lib, ... }: {
+                              users.users.matteo = {
+                                initialPassword = "password";
+                                hashedPasswordFile = lib.mkVMOverride null;
+                              };
+                            };
+
                             canTouchEfiVariables = { lib, ... }: {
                               boot.loader.efi.canTouchEfiVariables = lib.mkVMOverride true;
                             };
+
+                            homeManagerModules =
+                              let
+                                default = homeManagerModulesWithFilter (_: true);
+
+                                disabled = {
+                                  home-manager.users.matteo = { lib, ... }: {
+                                    modules = {
+                                      anki.enable = lib.mkVMOverride false;
+                                      librewolf.enable = lib.mkVMOverride false;
+                                      rclone.enable = lib.mkVMOverride false;
+                                    };
+                                  };
+                                };
+                              in
+                              default ++ [ disabled ];
                           in
-                          prev.modules ++ [ canTouchEfiVariables ] ++ homeManagerModulesWithFilter (_: true);
+                          prev.modules
+                          ++ homeManagerModules
+                          ++ [
+                            canTouchEfiVariables
+                            disableLanzabooteModule
+                            disableNetworkManager
+                            disablePasswordModule
+                          ];
                       };
                     in
                     mkConfiguration addModules;
