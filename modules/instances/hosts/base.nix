@@ -1,4 +1,3 @@
-{ inputs, ... }:
 {
   hosts.base = {
     base =
@@ -27,19 +26,9 @@
         ...
       }:
       {
-        imports = [ inputs.lanzaboote.nixosModules.default ];
-
         boot = {
           initrd.systemd.enable = true;
-          loader.systemd-boot.editor = false;
           tmp.cleanOnBoot = true;
-
-          lanzaboote = {
-            enable = true;
-            autoGenerateKeys.enable = true;
-            autoEnrollKeys.enable = true;
-            pkiBundle = "/var/lib/sbctl";
-          };
         };
 
         environment = {
@@ -57,6 +46,7 @@
         };
 
         modules = {
+          lanzaboote.enable = true;
           nix.enable = true;
 
           networkmanager = {
