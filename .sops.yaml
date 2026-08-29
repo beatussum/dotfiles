@@ -1,18 +1,18 @@
 keys:
-  - hosts:
+  hosts:
     - &asterix age1nnh35hcq5w0l0duecxpam7vhum7vpnx4w4k9cjajma5av7vkascqp634rf
-  - users:
-    - &matteo age15ex6ykvrzl74j38n36yvuvf66p3j8klz7273p9730cklmhzxxy4st2g3m2
+    - &obelix age1c3635e8sstarekq6l8pl86y0920vt76ddvnc5gtfzs2qsznrx5tq7hccp7
+
+  users:
+    matteo:
+      - &matteo_at_asterix age15ex6ykvrzl74j38n36yvuvf66p3j8klz7273p9730cklmhzxxy4st2g3m2
+      - &matteo_at_obelix age1kfgsq2g8udz68qzfnvqsa5736yk2ahuzp5sald7aqzjtxf36kq3sxc6skw
 
 creation_rules:
   - path_regex: modules/instances/users/matteo/(home|nixos)/secrets.yaml
     key_groups:
       - age:
         - *asterix # matteo is an asterix' user
-        - *matteo
-
-  - path_regex: modules/instances/hosts/asterix/secrets.yaml
-    key_groups:
-    - age:
-      - *asterix
-      - *matteo # asterix' administrator
+        - *obelix  # matteo is an obelix' user
+        - *matteo_at_asterix
+        - *matteo_at_obelix
