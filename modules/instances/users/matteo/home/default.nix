@@ -99,6 +99,7 @@
         packages = with pkgs; [
           cgdb
           comma
+          lua-language-server
           nil
           nitrokey-app2
           nix-search-tv
