@@ -32,8 +32,12 @@
         };
 
         environment = {
-          defaultPackages = with pkgs; [ vulnix ];
           systemPackages = with pkgs; [ sops ];
+
+          defaultPackages = with pkgs; [
+            home-manager
+            vulnix
+          ];
         };
 
         hardware = {
