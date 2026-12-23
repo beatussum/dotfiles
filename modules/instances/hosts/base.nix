@@ -2,10 +2,7 @@
   hosts.base = {
     base =
       let
-        ssids = [
-          "Freebox-MRL"
-          "SFR_A75F"
-        ];
+        ssids = [ "SFR_A75F" ];
 
         ssidsWithPskFileName =
           let
