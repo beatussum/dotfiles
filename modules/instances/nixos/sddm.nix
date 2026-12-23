@@ -71,13 +71,13 @@
                       };
 
                       output-1 = {
-                        name = "DP-2";
+                        name = "DP-1";
                         mode = "3840x2160@60";
                         scale = 1.5;
                       };
 
                       output-2 = {
-                        name = "DP-1";
+                        name = "DP-2";
                         mode = "off";
                       };
                     };
