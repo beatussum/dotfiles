@@ -7,8 +7,10 @@
           enable = true;
 
           settings = {
-            commit.gpgSign = true;
             init.defaultBranch = "main";
+
+            commit.gpgSign = true;
+            push.gpgSign = true;
 
             user = {
               name = "Mattéo Rossillol‑‑Laruelle";
