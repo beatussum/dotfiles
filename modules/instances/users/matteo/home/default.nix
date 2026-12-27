@@ -49,12 +49,16 @@
         };
       };
 
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "discord"
-          "discord-unwrapped"
-        ];
+      nixpkgs = {
+        overlays = [ inputs.fenix.overlays.default ];
+
+        config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (lib.getName pkg) [
+            "discord"
+            "discord-unwrapped"
+          ];
+      };
 
       programs = {
         bat.enable = true;
@@ -98,23 +102,30 @@
       home = {
         stateVersion = "26.05";
 
-        packages = with pkgs; [
-          cgdb
-          comma
-          lua-language-server
-          nil
-          nitrokey-app2
-          nix-search-tv
-          proton-vpn
-          pynitrokey
-          signal-desktop
-          vlc
-
-          # Rust packages
-          cargo
-          rustc
-          rustfmt
-        ];
+        packages =
+          with pkgs;
+          let
+            fenix = pkgs.fenix.complete.withComponents [
+              "cargo"
+              "clippy"
+              "rust-src"
+              "rustc"
+              "rustfmt"
+            ];
+          in
+          [
+            cgdb
+            comma
+            fenix
+            lua-language-server
+            nil
+            nitrokey-app2
+            nix-search-tv
+            proton-vpn
+            pynitrokey
+            signal-desktop
+            vlc
+          ];
       };
     };
 }
