@@ -12,6 +12,7 @@
             targets = {
               gnome.enable = false;
               kde.enable = false;
+              river.enable = false;
             };
           };
         };

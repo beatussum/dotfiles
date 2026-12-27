@@ -29,6 +29,7 @@
 
             nushell = {
               enable = true;
+              loadSessionVariables = true;
 
               extraConfig = ''
                 alias l = ${eza} --icons --no-quotes --group-directories-first

@@ -30,7 +30,7 @@
         vim.enable = true;
 
         anki = {
-          enable = true;
+          enable = false;
 
           secrets = {
             usernameFile = config.sops.secrets."services/anki/username".path;
@@ -119,12 +119,14 @@
             fenix
             lua-language-server
             nil
-            nitrokey-app2
             nix-search-tv
-            proton-vpn
-            pynitrokey
+            # proton-vpn
             signal-desktop
             vlc
+
+            # Nitrokey packages
+            # nitrokey-app2
+            # pynitrokey
           ];
       };
     };

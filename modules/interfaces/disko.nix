@@ -1,13 +1,9 @@
 {
   config,
   dotfiles-lib,
-  inputs,
   lib,
   ...
 }:
-let
-  inherit (inputs) disko;
-in
 {
   options = {
     disko = lib.mkOption {
@@ -65,7 +61,7 @@ in
                             defaultText = "The top level module with the given settings.";
                             description = "The exported module.";
                             internal = true;
-                            type = disko.lib.toplevel;
+                            type = lib.types.raw;
                           };
                         };
 
@@ -87,7 +83,7 @@ in
               toplevel = lib.mkOption {
                 description = "The disko configurable disko module.";
                 example = lib.literalExpression "{ }";
-                type = with lib.types; either (functionTo disko.lib.toplevel) disko.lib.toplevel;
+                type = with lib.types; either (functionTo lib.types.raw) lib.types.raw;
               };
             };
           };

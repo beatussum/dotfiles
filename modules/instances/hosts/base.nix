@@ -23,10 +23,7 @@
         ...
       }:
       {
-        boot = {
-          initrd.systemd.enable = true;
-          tmp.cleanOnBoot = true;
-        };
+        boot.tmp.cleanOnBoot = true;
 
         environment = {
           systemPackages = with pkgs; [ sops ];
