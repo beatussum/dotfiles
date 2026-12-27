@@ -27,6 +27,7 @@
         stylix.enable = true;
         xdg.enable = true;
         yazi.enable = true;
+        vim.enable = true;
 
         anki = {
           enable = true;
@@ -58,6 +59,7 @@
       programs = {
         bat.enable = true;
         discord.enable = true;
+        gcc.enable = true;
         gpg.enable = true;
         nix-index.enable = true;
         nix-your-shell.enable = true;
@@ -107,6 +109,11 @@
           pynitrokey
           signal-desktop
           vlc
+
+          # Rust packages
+          cargo
+          rustc
+          rustfmt
         ];
       };
     };
