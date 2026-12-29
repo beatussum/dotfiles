@@ -72,80 +72,6 @@
         "type": "github"
       }
     },
-    "caelestia-cli": {
-      "inputs": {
-        "caelestia-lib": [
-          "caelestia-shell",
-          "caelestia-lib"
-        ],
-        "caelestia-shell": [
-          "caelestia-shell"
-        ],
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798343463,
-        "narHash": "sha256-IIPJneALfGU/ogRzhWP2fG2JQLH0UYFL58BG7BsoMy4=",
-        "owner": "caelestia-dots",
-        "repo": "cli",
-        "rev": "1d30663744b1dd0eab9379806a01b94839355265",
-        "type": "github"
-      },
-      "original": {
-        "owner": "caelestia-dots",
-        "repo": "cli",
-        "type": "github"
-      }
-    },
-    "caelestia-lib": {
-      "inputs": {
-        "m3colours": "m3colours",
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797780932,
-        "narHash": "sha256-R50nEBAKjzZXkZnlZgZO4JJ9CG+/PW5ESolSUuewD1k=",
-        "owner": "caelestia-dots",
-        "repo": "lib",
-        "rev": "4b30efa6a40e8e3268d3980a992ffa9aae1a880e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "caelestia-dots",
-        "repo": "lib",
-        "type": "github"
-      }
-    },
-    "caelestia-shell": {
-      "inputs": {
-        "caelestia-cli": "caelestia-cli",
-        "caelestia-lib": "caelestia-lib",
-        "m3shapes": "m3shapes",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "quickshell": "quickshell"
-      },
-      "locked": {
-        "lastModified": 1798344124,
-        "narHash": "sha256-fDXXZFa5TLrtlkNIt4ZGf4dCVYEfWwsmsQmXtql47EU=",
-        "owner": "caelestia-dots",
-        "repo": "shell",
-        "rev": "be1da29ae4552cb01531c9ceb5ccc488413367a8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "caelestia-dots",
-        "repo": "shell",
-        "type": "github"
-      }
-    },
     "crane": {
       "locked": {
         "lastModified": 1793836618,
@@ -400,45 +326,6 @@
         "type": "github"
       }
     },
-    "m3colours": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792825273,
-        "narHash": "sha256-17Y5ECDDttTAk4skRxuk3T97J48yzRZ43K+zg5lEwLw=",
-        "owner": "soramanew",
-        "repo": "m3colours",
-        "rev": "f38b9185357d22bd1b63e7dd14c0c044c268c4cd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "soramanew",
-        "repo": "m3colours",
-        "rev": "f38b9185357d22bd1b63e7dd14c0c044c268c4cd",
-        "type": "github"
-      }
-    },
-    "m3shapes": {
-      "inputs": {
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1787906858,
-        "narHash": "sha256-YZelgEZflFNwGutX4/tIzBdbOeghJgE2oDw0uWYGxns=",
-        "owner": "soramanew",
-        "repo": "m3shapes",
-        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "soramanew",
-        "repo": "m3shapes",
-        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798271609,
@@ -516,11 +403,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798382984,
-        "narHash": "sha256-RKBxIpXtOTi6Kj/1/2XoE1jQhxz6vGrB9QnBLbnqrV4=",
+        "lastModified": 1798385616,
+        "narHash": "sha256-Ssj3653L3Dy1fcxkhuVH1DUyFETGzZWj5euiDJH0+mk=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "eda154dbe1fd6da6a4a84a3c8d2c73716b34099c",
+        "rev": "f753934cf44875f031ef23a7ae26ba321a3aa050",
         "type": "github"
       },
       "original": {
@@ -551,27 +438,6 @@
         "type": "github"
       }
     },
-    "quickshell": {
-      "inputs": {
-        "nixpkgs": [
-          "caelestia-shell",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792651682,
-        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
-        "ref": "refs/heads/master",
-        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
-        "revCount": 879,
-        "type": "git",
-        "url": "https://git.outfoxxed.me/quickshell/quickshell"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.outfoxxed.me/quickshell/quickshell"
-      }
-    },
     "qylock": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -596,7 +462,6 @@
     },
     "root": {
       "inputs": {
-        "caelestia-shell": "caelestia-shell",
         "disko": "disko",
         "fenix": "fenix",
         "flake-parts": "flake-parts",

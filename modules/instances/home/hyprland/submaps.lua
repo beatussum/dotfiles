@@ -19,7 +19,7 @@ hl.define_submap(
     hl.bind("g", hl.dsp.group.toggle())
     hl.bind("left", hl.dsp.group.prev())
     hl.bind("right", hl.dsp.group.next())
-    hl.bind("l", hl.dsp.group.lock_active())
+    hl.bind("l", hl.dsp.group.lock())
     escape_bind()
   end
 )
@@ -41,8 +41,9 @@ hl.define_submap(
   "reset",
 
   function()
-    hl.bind("XF86Favorites", hl.dsp.workspace.toggle_special())
+    hl.bind("s", hl.dsp.workspace.toggle_special())
     hl.bind("k", hl.dsp.workspace.toggle_special("keepassxc"))
+    escape_bind()
   end
 )
 

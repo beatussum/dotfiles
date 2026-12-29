@@ -40,6 +40,7 @@
           htop.enable = true;
           hyprland.enable = true;
           l10n.enable = true;
+          noctalia.enable = true;
           sddm.enable = true;
         };
 

@@ -43,10 +43,8 @@
 
                 content = lib.generators.toLua { asBindings = true; } {
                   COMMANDS = {
-                    caelestia = lib.getExe config.programs.caelestia.package;
-                    caelestia-cli = lib.getExe config.programs.caelestia.cli.package;
+                    noctalia = lib.getExe config.programs.noctalia.package;
                     kitty = lib.getExe config.programs.kitty.package;
-                    wpctl = lib.getExe' pkgs.wireplumber "wpctl";
                   };
                 };
               };

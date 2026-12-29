@@ -11,7 +11,6 @@
       imports = [ inputs.sops-nix.homeManagerModules.default ];
 
       modules = {
-        caelestia.enable = true;
         eza.enable = true;
         fastfetch.enable = true;
         fonts.enable = true;
@@ -22,6 +21,7 @@
         hyprland.enable = true;
         keepassxc.enable = true;
         librewolf.enable = true;
+        noctalia.enable = true;
         nushell.enable = true;
         starship.enable = true;
         stylix.enable = true;
