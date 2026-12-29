@@ -1,5 +1,3 @@
-require("constants")
-
 hl.window_rule {
   name = "disable-transparency",
   match = { initial_class = "(librewolf|org.keepassxc.KeePassXC)" },
@@ -12,5 +10,3 @@ hl.window_rule {
   name = "place-keepassxc",
   workspace = "special:keepassxc",
 }
-
-hl.on("hyprland.start", function() hl.exec_cmd(COMMANDS["noctalia"]) end)

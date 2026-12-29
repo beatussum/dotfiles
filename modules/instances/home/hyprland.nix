@@ -33,10 +33,11 @@
             systemd.enable = false;
 
             extraLuaFiles = {
+              "autostart.lua" = ./hyprland/autostart.lua;
               "binds.lua" = ./hyprland/binds.lua;
-              "main.lua" = ./hyprland/main.lua;
               "monitors.lua" = ./hyprland/monitors.lua;
               "submaps.lua" = ./hyprland/submaps.lua;
+              "window_rules.lua" = ./hyprland/window_rules.lua;
 
               "commands.lua" = {
                 autoLoad = false;
