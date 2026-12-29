@@ -234,7 +234,7 @@
 
                     settings = {
                       formatters_by_ft.nix = [ "nixfmt" ];
-                      formatters.nixfmt.command = lib.getExe pkgs.nixfmt;
+                      formatters.nixfmt.command = getExe pkgs.nixfmt;
 
                       format_on_save = {
                         timeout_ms = 500;
