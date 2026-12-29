@@ -41,7 +41,7 @@
           hyprland.enable = true;
           l10n.enable = true;
           noctalia.enable = true;
-          sddm.enable = true;
+          noctalia-greeter.enable = true;
         };
 
         programs.fuse.enable = true;
