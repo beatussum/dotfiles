@@ -23,6 +23,7 @@
         librewolf.enable = true;
         noctalia.enable = true;
         nushell.enable = true;
+        signal-desktop.enable = true;
         starship.enable = true;
         stylix.enable = true;
         xdg.enable = true;
@@ -121,7 +122,6 @@
             nil
             nix-search-tv
             proton-vpn
-            signal-desktop
             vlc
 
             # Nitrokey packages
