@@ -6,7 +6,6 @@
         { lib, pkgs, ... }:
         {
           programs.helix = {
-            defaultEditor = true;
             enable = true;
             settings.editor.soft-wrap.enable = true;
 
