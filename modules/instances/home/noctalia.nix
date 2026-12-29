@@ -316,7 +316,7 @@
                   show_location = true;
 
                   # Applications
-                  avatar_path = "${config.xdg.configHome}/noctalia/avatar.png";
+                  avatar_path = "~/.face";
 
                   # Settings window and setup
                   setup_wizard_enabled = false;
