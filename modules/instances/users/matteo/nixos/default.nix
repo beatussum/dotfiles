@@ -15,6 +15,7 @@
         extraGroups = [
           "networkmanager"
           "wheel"
+          "wireshark"
         ];
       };
   };

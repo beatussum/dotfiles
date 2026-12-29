@@ -16,6 +16,9 @@
         ...
       }:
       {
+        sops.defaultSopsFile = ./secrets.yaml;
+        system.stateVersion = "26.11";
+
         boot = {
           kernelModules = [
             "iwlwifi"
@@ -44,9 +47,10 @@
           noctalia-greeter.enable = true;
         };
 
-        programs.fuse.enable = true;
-        sops.defaultSopsFile = ./secrets.yaml;
-        system.stateVersion = "26.11";
+        programs = {
+          fuse.enable = true;
+          wireshark.enable = true;
+        };
       };
 
     users.matteo = {

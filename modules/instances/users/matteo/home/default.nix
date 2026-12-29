@@ -123,6 +123,7 @@
             nix-search-tv
             proton-vpn
             vlc
+            wireshark
 
             # Nitrokey packages
             # nitrokey-app2
