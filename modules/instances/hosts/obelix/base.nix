@@ -18,6 +18,7 @@
       {
         sops.defaultSopsFile = ./secrets.yaml;
         system.stateVersion = "26.11";
+        virtualisation.virtualbox.host.enable = true;
 
         boot = {
           kernelModules = [

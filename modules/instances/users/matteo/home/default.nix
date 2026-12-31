@@ -132,6 +132,7 @@
             proton-vpn
             tdf
             typst
+            virtualbox
             vlc
             wireshark
 

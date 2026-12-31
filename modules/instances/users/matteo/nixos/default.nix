@@ -14,6 +14,7 @@
 
         extraGroups = [
           "networkmanager"
+          "vboxusers"
           "wheel"
           "wireshark"
         ];
