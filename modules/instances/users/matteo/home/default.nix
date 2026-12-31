@@ -63,12 +63,14 @@
 
       programs = {
         bat.enable = true;
+        calibre.enable = true;
         discord.enable = true;
         gcc.enable = true;
         gpg.enable = true;
         nix-index.enable = true;
         nix-your-shell.enable = true;
         zoxide.enable = true;
+        yt-dlp.enable = true;
       };
 
       services = {
@@ -117,13 +119,25 @@
           [
             cgdb
             comma
+            deadnix
+            dix
             fenix
-            lua-language-server
+            ffsend
+            gimp
+            imagemagick
+            inkscape
+            mkvtoolnix
             nil
             nix-search-tv
             proton-vpn
+            tdf
+            typst
             vlc
             wireshark
+
+            # MediaInfo
+            mediainfo
+            mediainfo-gui
 
             # Nitrokey packages
             # nitrokey-app2
