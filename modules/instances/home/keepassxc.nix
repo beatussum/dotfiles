@@ -25,6 +25,7 @@
 
             Security = {
               ClearClipboardTimeout = 20;
+              QuickUnlock = false;
               Security_HideNotes = true;
             };
 
