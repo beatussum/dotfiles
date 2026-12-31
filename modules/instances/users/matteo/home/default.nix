@@ -29,6 +29,7 @@
         xdg.enable = true;
         yazi.enable = true;
         vim.enable = true;
+        zoxide.enable = true;
 
         anki = {
           enable = true;
@@ -69,7 +70,6 @@
         gpg.enable = true;
         nix-index.enable = true;
         nix-your-shell.enable = true;
-        zoxide.enable = true;
         yt-dlp.enable = true;
       };
 
