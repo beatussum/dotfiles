@@ -134,6 +134,7 @@
             typst
             virtualbox
             vlc
+            vulnix
             wireshark
 
             # MediaInfo
