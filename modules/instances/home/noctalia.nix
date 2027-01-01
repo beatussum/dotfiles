@@ -333,6 +333,11 @@
                   panel.transparency_mode = "soft";
                   window_switcher.mru = true;
 
+                  keyboard_layout.custom_labels = {
+                    "French (AZERTY)" = "AZERTY";
+                    "French (BEPO)" = "BÉPO";
+                  };
+
                   launcher = {
                     # Layout and display
                     search_position = "top";
