@@ -66,6 +66,7 @@
 
       programs = {
         bat.enable = true;
+        btop.enable = true;
         calibre.enable = true;
         discord.enable = true;
         gcc.enable = true;
