@@ -9,9 +9,15 @@
 
           settings = {
             Browser.Enabled = true;
-            FdoSecrets.Enabled = true;
+
+            FdoSecrets = {
+              Enabled = true;
+              ConfirmDeleteItem = false;
+              ConfirmAccessItem = false;
+            };
 
             General = {
+              AutoSaveAfterEveryChange = false;
               BackupBeforeSave = true;
               BackupFilePathPattern = "backups/{DB_FILENAME}.kdbx/{DB_FILENAME}-{TIME:yyyyMMdd_hhmmss}.old.kdbx";
             };
