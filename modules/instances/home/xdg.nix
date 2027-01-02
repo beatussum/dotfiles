@@ -8,6 +8,9 @@
           home = config.home.homeDirectory;
         in
         {
+          home.preferXdgDirectories = true;
+          nix.assumeXdg = true;
+
           xdg = {
             enable = true;
             autostart.enable = true;
