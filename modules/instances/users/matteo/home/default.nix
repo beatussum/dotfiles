@@ -11,6 +11,7 @@
       imports = [ inputs.sops-nix.homeManagerModules.default ];
 
       modules = {
+        delta.enable = true;
         email.enable = true;
         eza.enable = true;
         fastfetch.enable = true;
