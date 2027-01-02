@@ -2,7 +2,7 @@
 {
   flake.homeModules.yazi =
     let
-      module = {
+      module = { lib, pkgs, ... }: {
         programs.yazi = {
           enable = true;
           shellWrapperName = "y";
@@ -22,6 +22,23 @@
                 2
                 5
                 3
+              ];
+            };
+
+            open.prepend_rules = [
+              {
+                mime = "application/pdf";
+                use = "open-pdf";
+              }
+            ];
+
+            opener = {
+              open-pdf = [
+                {
+                  block = true;
+                  desc = "Open PDF";
+                  run = "${lib.getExe' pkgs.xdg-utils "xdg-open"} %s1";
+                }
               ];
             };
           };

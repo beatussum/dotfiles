@@ -28,6 +28,7 @@
         signal-desktop.enable = true;
         starship.enable = true;
         stylix.enable = true;
+        tdf.enable = true;
         xdg.enable = true;
         yazi.enable = true;
         vim.enable = true;
@@ -134,7 +135,6 @@
             nil
             nix-search-tv
             proton-vpn
-            tdf
             typst
             virtualbox
             vlc
