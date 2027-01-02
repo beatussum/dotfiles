@@ -124,6 +124,7 @@
             comma
             deadnix
             dix
+            duf
             fenix
             ffsend
             gimp
