@@ -29,6 +29,7 @@
               download = "${home}/Telechargements";
               music = "${home}/Musiques";
               pictures = "${home}/Images";
+              projects = "${home}/Projets";
               publicShare = "${home}/Public";
               templates = "${home}/Patrons";
               videos = "${home}/Videos";
