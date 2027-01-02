@@ -14,6 +14,7 @@
 
           profiles.matteo = {
             isDefault = true;
+            settings."mail.shell.checkDefaultClient" = false;
             withExternalGnupg = true;
           };
         };
